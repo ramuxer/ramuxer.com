@@ -4,11 +4,6 @@ import { Footer, Header } from './components/Shell'
 import { useRailSpy } from './components/useRailSpy'
 import Home from './pages/Home'
 import Work from './pages/Work'
-import Flagship from './pages/Flagship'
-import Sprintox from './pages/Sprintox'
-import AskAi from './pages/AskAi'
-import DesignSystem from './pages/DesignSystem'
-import DesignOrg from './pages/DesignOrg'
 import Earlier from './pages/Earlier'
 import Lead from './pages/Lead'
 import Workbench from './pages/Workbench'
@@ -24,6 +19,7 @@ import WorkWithMe from './pages/WorkWithMe'
 import NotFound from './pages/NotFound'
 import CaseStudy from './components/CaseStudy'
 import { forge, neogrid, orbit, phoenix } from './studies'
+import { askAiStudy, designOrgStudy, designSystemStudy, flagshipStudy, sprintoxStudy } from './olderStudies'
 
 export default function App() {
   const { pathname, hash } = useLocation()
@@ -47,11 +43,11 @@ export default function App() {
           <Route path="/work/neogrid" element={<CaseStudy key="neogrid" s={neogrid} prev={['Phoenix: a home that tells you what’s next', '/work/phoenix']} next={['Forge Studio: forge it before we build it', '/work/forge']} />} />
           <Route path="/work/forge" element={<CaseStudy key="forge" s={forge} prev={['NeoGrid: a kit that grew with the product', '/work/neogrid']} next={['Sprinto Orbit: from a charter to a decision', '/work/orbit']} />} />
           <Route path="/work/orbit" element={<CaseStudy key="orbit" s={orbit} prev={['Forge Studio: forge it before we build it', '/work/forge']} next={['Three streams and a stack', '/work/three-streams-and-a-stack']} />} />
-          <Route path="/work/three-streams-and-a-stack" element={<Flagship />} />
-          <Route path="/work/sprintox" element={<Sprintox />} />
-          <Route path="/work/ask-ai" element={<AskAi />} />
-          <Route path="/work/design-system" element={<DesignSystem />} />
-          <Route path="/work/design-org" element={<DesignOrg />} />
+          <Route path="/work/three-streams-and-a-stack" element={<CaseStudy key="flagship" s={flagshipStudy} prev={['Sprinto Orbit: from a charter to a decision', '/work/orbit']} next={['Turning compliance from a checklist into a state', '/work/sprintox']} />} />
+          <Route path="/work/sprintox" element={<CaseStudy key="sprintox" s={sprintoxStudy} prev={['Three streams and a stack', '/work/three-streams-and-a-stack']} next={['Conversation as the control plane', '/work/ask-ai']} />} />
+          <Route path="/work/ask-ai" element={<CaseStudy key="ask-ai" s={askAiStudy} prev={['Turning compliance from a checklist into a state', '/work/sprintox']} next={['A design system is an organizational decision system', '/work/design-system']} />} />
+          <Route path="/work/design-system" element={<CaseStudy key="design-system" s={designSystemStudy} prev={['Conversation as the control plane', '/work/ask-ai']} next={['Designing a design org that works without me in the room', '/work/design-org']} />} />
+          <Route path="/work/design-org" element={<CaseStudy key="design-org" s={designOrgStudy} prev={['A design system is an organizational decision system', '/work/design-system']} next={['Earlier work', '/work/earlier']} />} />
           <Route path="/work/earlier" element={<Earlier />} />
           <Route path="/lead" element={<Lead />} />
           <Route path="/workbench" element={<Workbench />} />
