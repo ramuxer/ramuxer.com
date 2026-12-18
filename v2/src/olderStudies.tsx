@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 // The five earlier Sprinto case studies, retold in the decision-led format (2026-12).
 // Every sentence, figure and label is carried over from the previous pages (pages/Flagship, Sprintox, AskAi, DesignSystem, DesignOrg).
 // Clips are reused from the 2026 kits only where the work overlaps (NeoGrid, Forge, Phoenix's Sprinto AI); the rest are marked placeholders.
@@ -6,8 +7,10 @@ import { Stack } from './components/diagrams'
 import { Flow, Label, Ledger, Quote, Table, Todo } from './components/ui'
 import { LadderTable, StreamsTable } from './pages/shared'
 import type { CaseStudyData, Clip } from './studies'
+import { AskAiActions, AskAiRecord, AskAiTwoRecords, BuilderOsFix, BuilderOsFlow, ComplianceState, PeopleBeforeAfter, ReviewableAi, SprintoxSetup, StreamsBoard } from './components/concepts'
 
-const ph = (what: string, caption: [string, string]): Clip => ({ kind: 'placeholder', src: what, alt: what, caption })
+// A concept sketch stands in where there's no screenshot yet. It's drawn from the page's own facts and captioned as a sketch.
+const sk = (what: string, sketch: ReactNode, caption: string): Clip => ({ kind: 'concept', src: '', sketch, alt: `Concept sketch: ${what}`, title: 'Concept sketch', caption: ['Concept sketch.', `${caption} Drawn for this page, not a product screenshot.`] })
 
 export const flagshipStudy: CaseStudyData = {
   slug: 'flagship',
@@ -16,7 +19,7 @@ export const flagshipStudy: CaseStudyData = {
   title: 'Three streams and a stack',
   lede: 'A design org and a design system are the same argument at two altitudes. Both are about where a decision is allowed to be made. This is how I built both at Sprinto, and what isn’t proven yet.',
   role: 'Head of Product Design. Designed and ran the operating model; set the direction and governance of the stack',
-  team: '8 designers, three streams',
+  team: '12 designers at peak, 8 in 2026, across three streams',
   when: '2024–26',
   stack: 'Partners: Head of Product, engineering managers, CX',
   figures: [
@@ -46,7 +49,7 @@ export const flagshipStudy: CaseStudyData = {
         'Each stream has a written brief. The part that matters most is the section on what the stream gets back from leadership. A brief that only assigns obligations is a task list.',
       ],
       content: <StreamsTable />,
-      clips: [ph('The team’s planning board, or a stream brief', ['Picture to come.', 'A stream brief or the planning board.'])],
+      clips: [sk('the planning board, one column per stream with its brief', <StreamsBoard />, 'Three streams, each with a mandate, a bar and what it gets back from leadership.')],
     },
     {
       id: 'ladder',
@@ -165,7 +168,7 @@ export const sprintoxStudy: CaseStudyData = {
     { num: '100%', what: 'of sub-25-employee onboardings run through SprintoX', label: 'shipped' },
     { num: '−50%', what: 'onboarding sessions in the pilot', label: 'measured' },
   ],
-  hero: ph('The SprintoX setup flow', ['Picture to come.', 'The SprintoX setup flow.']),
+  hero: sk('the SprintoX setup flow working through the journey phases', <SprintoxSetup />, 'The system works through the journey and asks only when it needs you.'),
   chapters: [
     {
       id: 'problem',
@@ -184,7 +187,7 @@ export const sprintoxStudy: CaseStudyData = {
       decision: 'Reframe the product from task-driven to state-driven',
       body: ['The easy path was to add AI features to the existing flows. I pushed for a different frame instead: the product should hold a living compliance state and act on it. The question a customer cares about isn’t “what do I do next?” It’s “how audit-ready am I right now, and what has the system already done about it?”'],
       tradeoff: 'belief over completeness. We chose to ship one journey that feels autonomous rather than ten that feel assisted. That frame is now the narrative across product, GTM and R&D planning.',
-      clips: [ph('The living compliance state in SprintoX', ['Picture to come.', 'The compliance state the system keeps.'])],
+      clips: [sk('a living compliance state instead of a task list', <ComplianceState />, 'A state the system keeps, not a to-do list.')],
     },
     {
       id: 'ladder',
@@ -216,7 +219,7 @@ export const sprintoxStudy: CaseStudyData = {
         'I also set the measurement frame, so “is the AI good?” became a question with numbers: how much output ships with a reason attached, how often people override it (a trust signal, not a failure), how accurate its predictions are, and how much time each workflow saves.',
       ],
       tradeoff: 'more design and instrumentation work up front, in exchange for being able to say when autonomy has been earned.',
-      clips: [ph('An explanation layer or confidence signal in SprintoX', ['Picture to come.', 'One of the journey’s AI patterns.'])],
+      clips: [sk('an agent suggestion with a reason, a confidence signal, steer and refine controls and an audit trail', <ReviewableAi />, 'Reason, confidence, steer, refine and a trail, on every suggestion.')],
     },
     {
       id: 'changed',
@@ -256,7 +259,7 @@ export const askAiStudy: CaseStudyData = {
     { num: '12+', what: 'AI UX patterns folded into the design system, with guardrails', label: 'shipped' },
     { num: '4', what: 'entity agents in version one: staff, risks, vendors and trainings', label: 'progress' },
   ],
-  hero: ph('The Ask AI drawer on a record page', ['Picture to come.', 'The Ask AI drawer on a record page.']),
+  hero: sk('the Ask AI drawer open beside a vendor record', <AskAiRecord />, 'The drawer opens on the record you’re looking at.'),
   chapters: [
     {
       id: 'problem',
@@ -274,7 +277,7 @@ export const askAiStudy: CaseStudyData = {
       decision: 'No blank chat box',
       body: ['The drawer opens with a list of actions the system can actually perform on this record. Structure first, open questions second. People learn what it can do before they type anything.'],
       tradeoff: 'less of the “ask me anything” magic, in exchange for features people actually use. Open-endedness is a capability, not an interface.',
-      clips: [ph('The drawer’s action list for a record', ['Picture to come.', 'What the drawer offers before you type.'])],
+      clips: [sk('the drawer listing what it can do before you type', <AskAiActions />, 'What it can do comes first; the open question comes second.')],
     },
     {
       id: 'record',
@@ -285,7 +288,7 @@ export const askAiStudy: CaseStudyData = {
         'Context is inherited, not asked for. Open it on the vendor page and it already knows which vendors are in scope. It acts; it doesn’t interrogate. Along the way we set a rule of one drawer at a time, which removed a whole class of “where am I?” bugs.',
       ],
       tradeoff: 'a harder component to design and govern, in exchange for one thing to maintain instead of fifteen.',
-      clips: [ph('The same drawer on two different record types', ['Picture to come.', 'One component, different records.'])],
+      clips: [sk('the same drawer on a staff record and a risk record', <AskAiTwoRecords />, 'One component, different records.')],
     },
     {
       id: 'test',
@@ -445,7 +448,7 @@ export const designSystemStudy: CaseStudyData = {
           ]}
         />
       ),
-      clips: [ph('The People area, before and after', ['Picture to come.', 'Seven tabs down to three.'])],
+      clips: [sk('the People area before, with seven tabs and stacked drawers, and after, with three tabs and bulk actions', <PeopleBeforeAfter />, 'Seven tabs down to three.')],
     },
   ],
   numbers: [
@@ -475,7 +478,7 @@ export const designOrgStudy: CaseStudyData = {
   title: 'Designing a design org that works without me in the room',
   lede: 'I treat the design function like a product: it has users, a roadmap, a quality bar, and metrics it’s accountable for. Most of my leverage now comes from what the team can do without me.',
   role: 'Designed and ran the operating model; co-created and orchestrated Builder OS',
-  team: '8 designers, three streams',
+  team: '12 designers at peak, 8 in 2026, across three streams',
   when: '2024–26',
   stack: 'Partners: Head of Product, engineering managers, CX',
   figures: [
@@ -483,7 +486,7 @@ export const designOrgStudy: CaseStudyData = {
     { num: '83%', what: 'of everyday stories owned independently by designers', label: 'measured' },
     { num: '4–5', what: 'small fixes shipped by designers in one week through Builder OS', label: 'measured' },
   ],
-  hero: ph('Builder OS, or the team’s planning board', ['Picture to come.', 'Builder OS or the team’s planning board.']),
+  hero: sk('Builder OS, from a request to a merged change', <BuilderOsFlow />, 'Builder OS: how a small fix gets from a designer to production.'),
   chapters: [
     {
       id: 'problem',
@@ -532,7 +535,7 @@ export const designOrgStudy: CaseStudyData = {
       nav: 'Builder OS',
       decision: 'Let designers and PMs ship with AI coding tools',
       body: ['Builder OS is an R&D initiative I co-created and orchestrated. It lets designers and PMs, not just engineers, ship features with AI coding tools. It included a GitHub agent for small fixes (copy, typography, mappings, regressions), the design system exposed inside the coding tool so builds use real components, and a repeatable builder workflow.'],
-      clips: [ph('A Builder OS fix, from request to merged change', ['Picture to come.', 'A small fix shipped by a designer.'])],
+      clips: [sk('a small copy fix opened by a designer and merged', <BuilderOsFix />, 'An example of the kind of small fix designers ship.')],
     },
     {
       id: 'changed',

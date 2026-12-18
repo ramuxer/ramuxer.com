@@ -34,7 +34,11 @@ function Video({ src, poster, alt, className }: { src: string; poster?: string; 
 function Frame({ clip, base: own }: { clip: Clip; base: string }) {
   const base = clip.from ? `/cases/${clip.from}` : own
   const media =
-    clip.kind === 'placeholder' ? (
+    clip.kind === 'concept' ? (
+      <div className="cs-concept" role="img" aria-label={clip.alt}>
+        {clip.sketch}
+      </div>
+    ) : clip.kind === 'placeholder' ? (
       <Placeholder kind="shot">{clip.src}</Placeholder>
     ) : clip.kind === 'video' ? (
       <Video src={`${base}/${clip.src}`} poster={clip.poster && `${base}/${clip.poster}`} alt={clip.alt} />

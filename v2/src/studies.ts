@@ -6,7 +6,8 @@ import type { Evidence } from './data'
 
 export type Fig = { num: string; what: string; label: Evidence; source?: string }
 export type Clip = {
-  kind: 'video' | 'image' | 'placeholder'
+  kind: 'video' | 'image' | 'placeholder' | 'concept'
+  sketch?: ReactNode // for a concept sketch: the drawing itself
   src: string // file name inside /cases/<slug>/ (for a placeholder: what the picture should show)
   from?: string // another case study's media folder, when a clip is reused
   poster?: string // video poster, same folder
