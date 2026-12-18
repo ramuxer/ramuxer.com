@@ -657,3 +657,65 @@ nav a[aria-current="page"] { color: var(--accent); }
 .theme-menu .menu-item[aria-pressed="true"] svg { color: var(--accent); }
 .mi-check { margin-left: auto; }
 @media (prefers-reduced-motion: no-preference) { .theme-menu .menu-pop:not([hidden]) { animation: pop .14s ease-out; } }
+
+/* Case study pages (2026-12): decision-led chapters, clips in browser frames, the tour with jump points. */
+.l-prototype { color: var(--draft); }
+.case .label.l-prototype { color: #C9CDD4; } .case .label.l-research { color: #F3C66B; }
+.cs-hero { border-top: 0; padding-block: 48px 56px; }
+.cs-hero .wrap { display: grid; gap: 22px; }
+.cs-hero h1 { font-size: clamp(36px, 5.6vw, 72px); font-weight: 800; font-stretch: 80%; line-height: 0.98; letter-spacing: -0.02em; max-width: 20ch; }
+.cs-hero .lede { font-size: clamp(18px, 1.9vw, 22px); line-height: 1.5; max-width: 56ch; color: var(--ink); }
+.cs-meta { display: grid; gap: 14px 32px; grid-template-columns: minmax(0, 1fr); margin: 4px 0 0; padding: 16px 0; border-block: 1px solid var(--rule); }
+@media (min-width: 760px) { .cs-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cs-meta dt { font-size: 13px; color: var(--muted); }
+.cs-meta dd { margin: 2px 0 0; font-size: 15.5px; font-weight: 600; }
+.cs-figs { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+@container (min-width: 560px) { .cs-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 900px) { .cs-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cs-fig { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px; display: grid; gap: 8px; align-content: start; }
+.cs-fig .n { font-size: clamp(30px, 3.6vw, 46px); font-weight: 750; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.cs-fig p { font-size: 15px; color: var(--muted); line-height: 1.45; }
+.cs-fig .src { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.cs-clip { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.cs-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--rule); background: var(--surface); box-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(0,0,0,.45); }
+.cs-frame video, .cs-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--rule); }
+.cs-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+.cs-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--rule); }
+.cs-bar span { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-clip figcaption { font-size: 15px; color: var(--muted); line-height: 1.5; max-width: 60ch; }
+.cs-clip figcaption b { color: var(--ink); font-weight: 650; }
+.cs-clip.phone { justify-items: center; text-align: center; }
+.cs-clip.phone .cs-frame { width: min(320px, 78vw); border-radius: 32px; border-width: 6px; border-color: color-mix(in srgb, var(--ink) 80%, transparent); }
+.cs-clip.phone video, .cs-clip.phone img { aspect-ratio: auto; }
+.cs-jump a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.cs-chapters { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-block: 1px solid var(--rule); }
+.cs-chapters ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.cs-chapters a { display: block; padding: 12px 12px; white-space: nowrap; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); }
+.cs-chapters a span { font-weight: 500; color: var(--muted); margin-right: 4px; }
+.cs-chapters a:hover { color: var(--accent); }
+.cs-tour h2, .cs-chapter h2 { font-size: clamp(28px, 3.6vw, 46px); font-weight: 750; letter-spacing: -0.025em; line-height: 1.05; max-width: 24ch; }
+.cs-tour .wrap, .cs-chapter .wrap { display: grid; gap: 20px; }
+.cs-tour video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: #000; }
+.cs-note { font-size: 14.5px; color: var(--muted); max-width: 70ch; }
+.cs-beats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-beats button { font: inherit; font-size: 14px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px 8px 8px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+.cs-beats button b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 10%, transparent); font-size: 12.5px; }
+.cs-beats button:hover, .cs-beats button[aria-current] { border-color: var(--accent); }
+.cs-beats button[aria-current] b { background: var(--accent); color: #fff; }
+.cs-beats button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-kick { font-size: 14px; font-weight: 600; color: var(--accent); }
+.cs-chapter { scroll-margin-top: 48px; }
+.cs-body { display: grid; gap: 14px; max-width: 68ch; font-size: 17px; line-height: 1.6; }
+.cs-points { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 640px) { .cs-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 1000px) { .cs-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cs-points > div { border-top: 2px solid var(--ink); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.cs-points h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.cs-points p { font-size: 15.5px; line-height: 1.5; }
+.cs-clips { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 820px) { .cs-clips:not(.one) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs-notyet .cs-body { font-size: 19px; }
+.cs-notyet .cs-kick { color: var(--accent); }
+.case-shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 16px 16px 0 0; border: 1px solid rgba(255,255,255,.16); border-bottom: 0; }
+@media (prefers-reduced-motion: no-preference) { .case .case-shot { transition: transform .4s cubic-bezier(.2,.7,.1,1); } .case:hover .case-shot { transform: translateY(-6px); } }
+.cs-clip figcaption { font-family: var(--font-body); }

@@ -1,10 +1,12 @@
 
-export type Evidence = 'shipped' | 'measured' | 'progress' | 'target'
+export type Evidence = 'shipped' | 'measured' | 'progress' | 'target' | 'research' | 'prototype'
 export const evidenceText: Record<Evidence, [string, string]> = {
   shipped: ['Shipped', 'live in the product'],
   measured: ['Measured', 'tracked against a baseline'],
   progress: ['In progress', 'being built'],
   target: ['Target', 'a goal, not a result yet'],
+  research: ['Research', 'from analytics, customer calls or research studies'],
+  prototype: ['Prototype', 'measured in the working prototype, not production'],
 }
 
 export type Receipt = { num: string; what: string; small?: string; label: Evidence }

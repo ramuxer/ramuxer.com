@@ -1,5 +1,6 @@
 // Content for the 2026-11 redesign (home, work). Every number is copied from its case study, with the same label.
 import type { Evidence } from './data'
+import { newStudies } from './studies'
 
 export type Stat = { num: string; what: string; label: Evidence }
 export type Case = {
@@ -11,6 +12,7 @@ export type Case = {
   miss: string
   colour: string // card background; white text sits on it
   shot: string // what the screenshot slot should show
+  img?: string // a real screenshot; replaces the slot when set
   wide?: boolean
 }
 
@@ -113,3 +115,17 @@ export const expertise = [
   { title: 'Design orgs', text: 'Streams with different mandates, an ownership ladder, and rituals that tie design to business metrics.' },
   { title: 'Complex B2B', text: 'Compliance, billing, lending and payments: products where the software is hard and the trust matters.' },
 ]
+
+// The four 2026-12 case studies, shown first on Home and Work.
+export const recentCases: Case[] = newStudies.map((st, i) => ({
+  to: st.to,
+  kicker: st.kicker,
+  title: st.title.split(':')[0],
+  proof: st.cardProof,
+  stats: st.figures.slice(0, 2).map((f) => ({ num: f.num, what: f.what, label: f.label })),
+  miss: st.notYet,
+  colour: st.colour,
+  shot: st.hero.alt,
+  img: `/cases/${st.slug}/${st.cardShot}`,
+  wide: i === 0 || i === 3,
+}))
