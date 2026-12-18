@@ -23,7 +23,7 @@ npm run build    # production build in v2/dist/
 
 ## Hosting
 
-Any static host works. Point it at this repo with:
+Hosted on Vercel, which builds from this repo: every push to `main` goes live on ramuxer.com, and other branches get preview URLs. Any other static host works with the same settings:
 
 - **Root directory:** `v2`
 - **Build command:** `npm run build`

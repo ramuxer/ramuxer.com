@@ -3,7 +3,7 @@
 > **Since 2026-11-15 the live site is `v2/` (React + Vite), not the static HTML in this folder.**
 > Production (https://ramuxer.com) serves the v2 build. The static `.html` files here are the old version, kept for reference.
 > Never run `vercel deploy --prod` on this folder: that would put the old static site back on ramuxer.com.
-> Deploy v2 as described under "Deploy (Vercel)" below.
+> Deploy v2 as described under "Deploy (Vercel, from GitHub)" below.
 
 Static, hand-written HTML personal site for Ramamoorthy Kumar (RK), product design leader.
 No build step, no framework, no JavaScript beyond the copy-email snippet. One stylesheet: `site.css`.
@@ -12,24 +12,17 @@ Concept: a typesetter's proof sheet: wide display type, marginal notes, evidence
 Preview locally: the `rk-site` config in `RK OS/.claude/launch.json` copies this folder to a temp dir and serves it on port 8765.
 If it fails with "Operation not permitted", macOS hasn't given the preview process access to Google Drive. In that case, copy the files to the session scratchpad and serve them from there. Opening the pages as `file://` skips `site.css` in the preview pane, so it isn't a valid check.
 
-## Deploy (Vercel)
+## Deploy (Vercel, from GitHub)
 
-Live at **https://ramuxer.com** (also www.ramuxer.com and ramuxer.vercel.app), from the Vercel project **ramuxer** (formerly `rk-career-site`).
-It's on RK's **personal** Vercel account (`ramuxer-3196`), never the Sprinto team, which is the default CLI login on this Mac.
-Node and the CLI live in `~/.local/node/bin`, and the personal login is in `~/.vercel-personal`. Deploy only when RK asks.
+Source of truth: the GitHub repo **ramuxer/ramuxer.com**, branch `main`.
+Live at **https://ramuxer.com** (also www.ramuxer.com and ramuxer.vercel.app), from the Vercel project **ramuxer** on RK's **personal** Vercel account (`ramuxer-3196`), never the Sprinto team.
 
-v2 deploy (build outside Google Drive so `node_modules` doesn't sync):
-1. `rsync -a --delete --exclude node_modules --exclude dist v2/ <tmp>/v2build/`, then `npm install` (first time) and `npm run build` there.
-2. Copy `dist/` and `v2/vercel.json` into an empty folder, with `.vercel/project.json` copied from this folder (links it to the project).
-3. Deploy a preview, check it, then promote:
+The Vercel project is set to build from the repo: root directory `v2`, framework Vite, build `npm run build`, output `dist`.
+- A push to `main` deploys to production. A push to any other branch, or a pull request, gets a preview URL.
+- So "deploy" means: commit the change and push it to `main` (or merge a PR into `main`). Only push to `main` when RK asks.
+- Don't use `vercel deploy` from this folder any more: the project now expects the repo layout, and the root static HTML must never go to production.
 
-```bash
-export PATH="$HOME/.local/node/bin:$PATH"
-vercel deploy "<deploy folder>" --yes --scope ramuxer-3196 --global-config ~/.vercel-personal      # preview
-vercel promote "<preview url>" --yes --scope ramuxer-3196 --global-config ~/.vercel-personal       # → ramuxer.com
-```
-
-The résumé PDF (`v2/public/ramamoorthy-kumar-resume.pdf`) is built from `v2/resume/resume.html` with `node v2/resume/build-pdf.mjs`; rebuild it before deploying if the résumé changed.
+The résumé PDF (`v2/public/ramamoorthy-kumar-resume.pdf`) is built from `v2/resume/resume.html` with `node v2/resume/build-pdf.mjs`; rebuild and commit it if the résumé changed.
 
 ## Page map
 
