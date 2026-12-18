@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <style>
+    .t { fill: #141414; } .d { fill: #C01048; }
+    @media (prefers-color-scheme: dark) { .t { fill: #ECEDF0; } .d { fill: #FF5C85; } }
+  </style>
+  <text class="t" x="0" y="28" textLength="31" lengthAdjust="spacingAndGlyphs" font-family="Helvetica Neue, Arial, sans-serif" font-weight="900" font-size="26">RK</text>
+  <circle class="d" cx="36.5" cy="25" r="3.2"/>
+</svg>

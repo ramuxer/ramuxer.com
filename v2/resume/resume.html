@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ramamoorthy Kumar · Résumé</title>
+<!-- Source for v2/public/ramamoorthy-kumar-resume.pdf. Layout after Drew Hansen's résumé; content from RK's site.
+     Rule from the site: only numbers labelled Shipped or Measured there appear here. Rebuild: node v2/resume/build-pdf.mjs -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 16mm 16mm;
+    @bottom-right { content: "Ramamoorthy Kumar · " counter(page) " / " counter(pages); font: 500 8.5pt "Manrope", sans-serif; color: #6B6F76; }
+  }
+  :root { --ink: #141414; --text: #3B3F45; --muted: #6B6F76; --rule: #E2E3E5; --accent: #C01048; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Manrope", "Helvetica Neue", Arial, sans-serif; color: var(--text); font-size: 9.25pt; line-height: 1.45; }
+  @media screen { body { background: #EEE; } .sheet { max-width: 210mm; margin: 24px auto; background: #fff; padding: 15mm 16mm; box-shadow: 0 2px 18px rgba(0,0,0,.08); } }
+  h1, h2, h3, p, ul { margin: 0; }
+  b, strong { color: var(--ink); font-weight: 600; }
+
+  /* Header */
+  .head { display: flex; align-items: center; gap: 14px; }
+  .mark { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: 30pt; letter-spacing: -0.05em; color: var(--ink); line-height: 1; display: inline-flex; align-items: baseline; gap: 2pt; }
+  .mark i { width: 6pt; height: 6pt; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .head-text h1 { font-size: 27pt; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); line-height: 1.02; }
+  .head-text p { font-size: 11.5pt; font-weight: 500; color: var(--text); margin-top: 3pt; }
+  .contact { display: flex; justify-content: space-between; gap: 10pt; margin-top: 12pt; padding: 7pt 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 8.8pt; font-weight: 600; color: var(--text); }
+  .contact a { color: inherit; text-decoration: none; }
+
+  /* Sections */
+  section { margin-top: 12pt; }
+  h2 { font-size: 12.5pt; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 6pt; }
+  .summary p { font-size: 9.6pt; line-height: 1.5; }
+  .impact ul, .job ul { padding-left: 13pt; }
+  .impact li, .job li { margin-top: 2pt; }
+  .impact li::marker, .job li::marker { color: var(--muted); }
+
+  /* Experience timeline */
+  .timeline { position: relative; padding-left: 20pt; }
+  .timeline::before { content: ""; position: absolute; left: 4pt; top: 8pt; bottom: 10pt; width: 1px; background: var(--rule); }
+  .job { position: relative; margin-top: 9pt; break-inside: avoid; }
+  .job:first-child { margin-top: 2pt; }
+  .job::before { content: ""; position: absolute; left: -19.5pt; top: 5.5pt; width: 7pt; height: 7pt; border-radius: 50%; border: 1.3px solid #9A9EA4; background: #fff; }
+  .job.now::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3pt rgba(192, 16, 72, .18); }
+  .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .job h3 { font-size: 13.5pt; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .job h3 span { font-size: 9.5pt; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .dates { font-size: 8.8pt; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .role { font-size: 9.8pt; font-weight: 700; color: var(--ink); margin-top: 1pt; }
+  .ctx { font-size: 8.8pt; color: var(--muted); margin-top: 1pt; }
+  .job.brief::before { width: 5pt; height: 5pt; left: -18.5pt; top: 5pt; }
+  .job.brief .job-top h3 { font-size: 10.5pt; }
+
+  /* Grids */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16pt; }
+  .cols h3, .edu h3 { font-size: 10pt; font-weight: 700; color: var(--ink); margin-bottom: 3pt; }
+  .cols ul { list-style: none; padding: 0; }
+  .cols li { margin-top: 1.5pt; }
+  .tools { margin-top: 8pt; font-size: 9pt; }
+  .three { display: grid; grid-template-columns: 1.25fr 0.85fr 0.9fr; gap: 0 18pt; break-inside: avoid; }
+  .edu p { color: var(--text); }
+  .edu .meta { color: var(--muted); font-size: 8.8pt; }
+  .writing li { margin-top: 2pt; }
+  .writing ul { padding-left: 13pt; }
+  .break-before { break-before: page; }
+  .continued { break-before: page; margin-top: 0; }
+  @media screen { .continued { margin-top: 15pt; padding-top: 15pt; border-top: 1px dashed var(--rule); } }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="head">
+  <span class="mark" aria-hidden="true">RK<i></i></span>
+  <div class="head-text">
+    <h1>Ramamoorthy Kumar</h1>
+    <p>Product Design Leader · AI-native B2B, design systems, design orgs</p>
+  </div>
+</header>
+<div class="contact">
+  <a href="https://ramuxer.com">ramuxer.com</a>
+  <a href="https://www.linkedin.com/in/ramuxer/">linkedin.com/in/ramuxer</a>
+  <a href="mailto:ramuxer@gmail.com">ramuxer@gmail.com</a>
+  <span>Chennai, India</span>
+</div>
+
+<section class="summary">
+  <h2>Summary</h2>
+  <p>I turn complex B2B systems into products people can trust. Eighteen years in, I lead product design at <b>Sprinto</b>, an AI-first compliance platform: 8 designers across three streams, the NeoGrid design system, and the AI surfaces that act on a customer’s behalf. Along the way I’ve built 4+ design systems from scratch, stood up design functions from zero, and mentored 30+ designers. Fine Arts trained and self-taught in software, I still prototype in code.</p>
+</section>
+
+<section class="impact">
+  <h2>Selected impact</h2>
+  <ul>
+    <li><b>5–6 hours → 40 minutes</b> of setup per customer with SprintoX, an AI-native onboarding that now runs every sub-25-employee onboarding.</li>
+    <li><b>92% design-system coverage</b> against a 90% target with NeoGrid (51+ components), and <b>25% faster</b> implementation.</li>
+    <li><b>Design functions built from zero</b> at Yubi and Sprouts.ai, and Chargebee’s Leap UI, which scaled the design team from 1 to 30+.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="timeline">
+
+    <article class="job now">
+      <div class="job-top"><h3>Sprinto</h3><span class="dates">Aug 2024 — Present</span></div>
+      <p class="role">Product Design Leadership · 8 designers</p>
+      <p class="ctx">AI-first compliance platform</p>
+      <ul>
+        <li>Lead 8 designers across three streams with different mandates (new products and AI, core product, simplification) in <b>6</b> pods with measurable charters, and an ownership ladder from solution to business outcome; <b>83%</b> of everyday stories are now owned independently by designers.</li>
+        <li>Designed SprintoX, onboarding that sets itself up and keeps a living compliance state, interrupting people only when its confidence drops: setup cut from <b>5–6 hours to 40 minutes</b> per customer.</li>
+        <li>Built Ask AI, an entity-aware action layer reused on <b>15+ pages</b> instead of a chatbot bolted onto a dashboard, with <b>12+</b> guardrailed AI UX patterns.</li>
+        <li>Took NeoGrid to <b>92%</b> coverage with 51+ components and a shared token architecture: <b>25%</b> faster implementation, <b>20%</b> fewer UI-inconsistency tickets, and the People area cut from seven tabs to three.</li>
+        <li>Co-created Builder OS, letting designers ship <b>4–5</b> small fixes a week with AI coding tools.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-top"><h3>Sprouts.ai</h3><span class="dates">Jul 2023 — Jul 2024</span></div>
+      <p class="role">Head of Design, Product &amp; Marketing</p>
+      <p class="ctx">AI-native demand generation for B2B go-to-market teams</p>
+      <ul>
+        <li>Built the company’s first design system and brand guidelines from nothing, unifying product and marketing into one visual language.</li>
+        <li>Led Revamp 3.0 from UX diagnostic to shipped product in <b>three months</b>, presented to users and investors, and set the Product 4.0 design-system roadmap.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-top"><h3>Birdeye</h3><span class="dates">Mar 2022 — Jul 2023</span></div>
+      <p class="role">Principal Product Designer</p>
+      <p class="ctx">Customer experience platform for reviews, reputation and payments</p>
+      <ul>
+        <li>Sole designer on Appointments, 0 to 1, and on a custom Payments checkout that drove <b>10%</b> user adoption.</li>
+        <li>Introduced design tokens across the system, <b>halving</b> the design handoff rate.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section class="continued">
+  <h2>Experience, continued</h2>
+  <div class="timeline">
+
+    <article class="job brief">
+      <div class="job-top"><h3>Career break</h3><span class="dates">Nov 2021 — Mar 2022</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-top"><h3>Yubi <span>(CredAvenue)</span></h3><span class="dates">May 2020 — Nov 2021</span></div>
+      <p class="role">VP Design</p>
+      <p class="ctx">Fintech marketplace for debt financing · reporting to the CEO, then the CTO</p>
+      <ul>
+        <li>Built the design function from zero, standing up interface design, user research and UX writing as named disciplines, and coached <b>15</b> people.</li>
+        <li>Consolidated <b>five</b> app experiences into one component library, the CredAvenue Design System, cutting implementation from <b>3 months to 4 weeks</b> with 100% on-time delivery.</li>
+        <li>Shipped self-serve onboarding for borrowers and investors, Peer Comparison and a Capital Calculator.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-top"><h3>Chargebee</h3><span class="dates">Apr 2015 — May 2020</span></div>
+      <p class="role">Lead User Interface Designer</p>
+      <p class="ctx">Subscription billing platform · joined as employee #43</p>
+      <ul>
+        <li>Created Leap UI, the design language system that scaled the design team from <b>1 to 30+</b> and cut implementation from <b>6+ months to 8 weeks</b>.</li>
+        <li>Raised product adoption by <b>~20%</b> by optimising core action flows, cut feature support tickets <b>5%</b>, and halved integration delivery to two sprints.</li>
+        <li>Led an eight-month rebrand with a new logotype, and shipped TimeMachine, ReportBuilder and the email notifications revamp.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-top"><h3>Ellucian</h3><span class="dates">Aug 2014 — Mar 2015</span></div>
+      <p class="role">Senior UX Designer</p>
+      <ul>
+        <li>Held one style guide and pattern library together across the enterprise finance product, and designed Ellucian’s first mobile experience.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-top"><h3>Imaginea, Bridge Technologies <span>and agencies</span></h3><span class="dates">2008 — 2014</span></div>
+      <p class="role">Visual Designer · web, graphic and marketing design</p>
+      <ul>
+        <li>From print to interfaces: typography and layout under deadline, front-end builds and HTML prototypes.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <h2>Expertise</h2>
+  <div class="cols">
+    <div>
+      <h3>Design leadership</h3>
+      <ul><li>Team building and mentoring</li><li>Design org strategy and operating models</li><li>Hiring and career growth</li><li>DesignOps</li></ul>
+    </div>
+    <div>
+      <h3>AI and product</h3>
+      <ul><li>AI-native and agentic UX</li><li>Human-in-the-loop trust design</li><li>AI-assisted design workflows</li><li>0 to 1, PLG, B2B SaaS</li></ul>
+    </div>
+    <div>
+      <h3>Systems and craft</h3>
+      <ul><li>Design systems and tokens</li><li>Interaction design and IA</li><li>Brand and visual identity</li><li>Prototyping in code</li></ul>
+    </div>
+  </div>
+  <p class="tools"><b>Toolbox:</b> Figma · React · Next.js · Tailwind CSS · Vite · shadcn/ui · Claude Code and agent skills</p>
+</section>
+
+<section class="three">
+  <div class="writing">
+    <h2>Writing</h2>
+    <ul>
+      <li>AI UX is a behavior specification, not a visual style</li>
+      <li>Most design system arguments are jurisdictional</li>
+      <li>Using AI as institutional memory, not as a chat window</li>
+    </ul>
+  </div>
+  <div class="edu">
+    <h2>Education</h2>
+    <h3>University of Madras</h3>
+    <p>Visual Communication and Design</p>
+    <p class="meta">Bachelor and Master of Fine Arts</p>
+  </div>
+  <div>
+    <h2>After hours</h2>
+    <p>Mathapoo Farm, with its animals and fields, plus aquascaping and woodworking. Same attention to detail, different medium.</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

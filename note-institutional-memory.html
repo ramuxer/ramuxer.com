@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>AI as institutional memory · RK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">RK<span>.</span></a>
+    <nav aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html" aria-current="page">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="notes.html">← Field Notes</a>
+    <p class="eyebrow" style="margin-top:14px">August 2026 · 5 min</p>
+    <h1>Using AI as institutional memory, not as a chat window</h1>
+    <p class="lede">The default way teams use AI assistants throws away everything that mattered. That isn't a memory problem in the model. It's a missing ritual on your side.</p>
+  </div>
+</div>
+<section aria-label="Essay">
+  <div class="wrap">
+    <div class="doc">
+      <aside class="rail"><dl><div><dt>Written</dt><dd>August 2026 · 5 min</dd></div><div><dt>Comes from</dt><dd>The operating manual behind the Sprinto design stack</dd></div></dl>
+      <ul class="toc"><li><a href="notes.html">All Field Notes</a></li><li><a href="toolkit.html">The toolkit</a></li></ul></aside>
+      <div class="prose">
+<p>You have a good conversation, you get a good answer, you close the tab. Next week you have the same conversation, get a slightly different answer, and neither version is written anywhere that outlives the session.</p>
+<p>Here's the ritual I run across four linked projects: a design constitution, a component system, a pattern library and an internal studio. Each has its own AI project, and all of them have to stay consistent with each other.</p>
+<h2>Four files, per project</h2>
+<ul>
+  <li><strong>PROJECT:</strong> what this thing is, what it owns, and what it explicitly doesn't own.</li>
+  <li><strong>MEMORY:</strong> current state. What's true right now, including what's unresolved.</li>
+  <li><strong>DECISIONS:</strong> ratified decisions, with the decision, the reason, the impact and the status.</li>
+  <li><strong>BACKLOG:</strong> what's next, and the open questions blocking it.</li>
+</ul>
+<p>Nothing exotic. The value isn't in the files. It's in the two rituals that read and write them.</p>
+<h2>The session-start ritual</h2>
+<blockquote>Read the Constitution, then PROJECT, then MEMORY, then DECISIONS, then BACKLOG. Then state the system boundary before proposing anything.</blockquote>
+<p>The order is deliberate: governing rules first, current state second, open work last. But the clause that does the work is the last one, <em>state the boundary before proposing</em>.</p>
+<p>An assistant that opens with "this project owns patterns, not primitives; component changes belong one layer down" has just prevented the most common failure: a confident, well-argued suggestion that solves the problem in the wrong layer. You catch it in the first sentence instead of at the end of an hour.</p>
+<h2>The session-end ritual</h2>
+<blockquote>Summarise what changed. Give me exact edits for MEMORY, DECISIONS and BACKLOG. Do not record proposals as accepted decisions.</blockquote>
+<p>That last sentence is the entire mechanism.</p>
+<p>Without it, the archive fills with things that sound settled because they were written down confidently. Six weeks later nobody can tell which lines were ratified and which were a suggestion everyone forgot to reject. The document degrades from a record into a mood.</p>
+<p>With it, there's a hard boundary between proposed and accepted, and crossing it requires a person. Which is the right place to require one.</p>
+<h2>The anti-drift ritual</h2>
+<p>Three projects, one shared constitution. They will drift. A decision gets ratified in one, and the other two carry on assuming the old rule. So there's a scheduled manual sync: compare the decision logs, find the contradictions, and either resolve them or record them as known deviations.</p>
+<p>This one is manual on purpose. It's the point where a person reads what accumulated and decides what's still true, and automating it would remove exactly the judgement it exists for.</p>
+<h2>The weekly cadence</h2>
+<p>Update memory. Triage the backlog. Record decisions. Fifteen minutes, same slot, every week. Memory decays continuously, not in bursts. A quarterly clean-up is archaeology. A weekly one is bookkeeping.</p>
+<h2>Why this is worth writing down</h2>
+<p>The method isn't sophisticated. It's four markdown files and two prompts. What's interesting is that almost nobody does it, and the teams that don't are producing huge volumes of AI-assisted documentation with no way to tell a suggestion from a decision.</p>
+<div class="callout"><b>The cost nobody budgets for</b>AI makes production cheap and review expensive. Any process that ignores the second half will spend its speed gains on adjudication and never notice where they went.</div>
+<h2>The rule that travels</h2>
+<p>If you use an AI assistant on anything that has to stay true for months, you need three things it doesn't give you by default:</p>
+<ol>
+  <li>A <strong>read order</strong> that puts governing rules before current state.</li>
+  <li>A <strong>write boundary</strong> between proposed and accepted, enforced by one sentence in the prompt.</li>
+  <li>A <strong>reconciliation ritual</strong> that a person performs, on a schedule.</li>
+</ol>
+<p>Everything else is preference.</p>
+</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>If the software is hard and the trust matters, let's talk.</h2>
+    <p class="fine" style="max-width:60ch">Open to design leadership roles, advisory work with teams building AI-native B2B products, and conversations about compliance UX.</p>
+    <div class="contact">
+      <span class="email" id="email">ramuxer@gmail.com</span>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ramuxer/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copied" id="copied" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="foot-nav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul>
+    <p class="fine">Ramamoorthy Kumar · Chennai, India · Every number on this site is labelled by how it was verified.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(email);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { out.textContent = 'Copied'; })
+        .catch(function () { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Promotion, not proliferation · RK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">RK<span>.</span></a>
+    <nav aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html" aria-current="page">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="notes.html">← Field Notes</a>
+    <p class="eyebrow" style="margin-top:14px">August 2026 · 5 min</p>
+    <h1>Promotion, not proliferation</h1>
+    <p class="lede">You build a design system. You write the governance. You get adoption. Then the thing that undoes all of it is the place where your team explores.</p>
+  </div>
+</div>
+<section aria-label="Essay">
+  <div class="wrap">
+    <div class="doc">
+      <aside class="rail"><dl><div><dt>Written</dt><dd>August 2026 · 5 min</dd></div><div><dt>Comes from</dt><dd>The Forge product definition</dd></div></dl>
+      <ul class="toc"><li><a href="notes.html">All Field Notes</a></li><li><a href="toolkit.html">The toolkit</a></li></ul></aside>
+      <div class="prose">
+<p>The failure mode of an internal design studio is a second, undocumented design language. Not through carelessness, but through success. Prototypes get built, someone likes one, it ships, and a component nobody registered is now in production carrying conventions nobody validated. Repeat for eighteen months and you have two design systems, one of which has no owner.</p>
+<h2>The instinct that makes it worse</h2>
+<p>The usual response is to lock exploration down: prototype only with registered components. This fails in a predictable way. Exploration that can only use existing components can't discover that a new one is needed. You've protected consistency by disabling the thing that keeps the system relevant.</p>
+<p>The studio has to be permissive. The path <em>out</em> of the studio is where the control belongs.</p>
+<h2>Four gates, default no</h2>
+<ol>
+  <li><strong>Explore.</strong> Anything can be tried. It's flagged experimental, and it stays flagged.</li>
+  <li><strong>Validate.</strong> Evidence of a <em>recurring</em> problem, plus a working build.</li>
+  <li><strong>Standardise.</strong> Becomes a documented pattern, with states, accessibility and metrics.</li>
+  <li><strong>Componentise.</strong> Only if a genuinely reusable primitive is required.</li>
+</ol>
+<p>Every promotion diagram I've seen shows things flowing left to right through the gates. That illustrates the wrong thing. <strong>Most candidates are supposed to stop.</strong> The rejects are the content. A funnel where everything reaches the end is a conveyor belt, and a conveyor belt from exploration into the design system is exactly what you were trying to prevent.</p>
+<div class="callout"><b>The default</b>Not every experiment becomes a pattern. Not every pattern needs a new component. Evidence and reuse potential are the criteria. A single screen's need is not one.</div>
+<h2>The word that carries the gate</h2>
+<p><em>Recurring.</em> At the Validate gate the question isn't "did this work?" but "has this problem appeared more than once, in more than one place, for more than one team?"</p>
+<p>One screen needing something is a screen requirement. Three screens needing it is a pattern. Almost all system bloat is a one-screen requirement that got promoted because it was well designed. Quality isn't the criterion. Frequency is.</p>
+<h2>Marked deviation beats forbidden deviation</h2>
+<p>The companion rule: if a prototype departs from the pattern library or the component system, the deviation is <em>marked</em>, with a reason.</p>
+<p>That beats forbidding deviation for two reasons. It stays honest, because people will deviate anyway and the only question is whether you find out. And it produces what the system needs: a list of marked deviations is a ranked list of where the system is failing its users.</p>
+<p>A studio with no deviations isn't a compliant studio. It's a studio nobody uses for anything hard.</p>
+<h2>Model the learning, not the artefact</h2>
+<p>One more choice makes the gates enforceable. Alongside the obvious objects (project, prototype, screen, version), four are first-class: <strong>evidence, decision, deviation and candidate pattern</strong>. Most prototyping tools model artefacts. Modelling these four means a prototype can't be separated from why it exists, the calls made inside it, where it broke the rules, and what it proposes. So the Validate gate has something real to check.</p>
+<h2>The summary</h2>
+<p>Design the incubator and its containment at the same time. An exploration environment without a promotion model is a slow leak in every system above it. And a promotion model that never rejects anything isn't governance. It's paperwork attached to a conveyor belt.</p>
+</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>If the software is hard and the trust matters, let's talk.</h2>
+    <p class="fine" style="max-width:60ch">Open to design leadership roles, advisory work with teams building AI-native B2B products, and conversations about compliance UX.</p>
+    <div class="contact">
+      <span class="email" id="email">ramuxer@gmail.com</span>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ramuxer/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copied" id="copied" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="foot-nav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul>
+    <p class="fine">Ramamoorthy Kumar · Chennai, India · Every number on this site is labelled by how it was verified.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(email);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { out.textContent = 'Copied'; })
+        .catch(function () { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>

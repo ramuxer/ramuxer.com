@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Toolkit · RK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">RK<span>.</span></a>
+    <nav aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html" aria-current="page">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="index.html">← Home</a>
+    <p class="eyebrow" style="margin-top:14px">Toolkit · Free to use</p>
+    <h1>The tools I actually use.</h1>
+    <p class="lede">Frameworks from my own teams, written so you can lift them. If you're starting out, start with the ownership ladder. If you lead a team, start with the baseline questions.</p>
+  </div>
+</div>
+<section aria-label="Tools">
+  <div class="wrap">
+    <div class="tools">
+      <article class="tool" id="ladder"><h3>The ownership ladder</h3><p class="use"><b>Use it when</b>You need to level designers, or work out what to grow next.</p><ol><li><strong>L1, the solution.</strong> Given a problem, design the right solution.</li><li><strong>L2, the workflow.</strong> Define how the whole workflow works, across screens and states.</li><li><strong>L3, the problem.</strong> Find the right problem instead of solving what was handed over.</li><li><strong>L4, the business outcome.</strong> Connect the work to adoption, retention or activation, and defend the choice.</li></ol><p class="fine">Each rung contains the one below it. It measures the size of the question you own, which you can observe, not craft quality, which you can always argue about.</p></article>
+      <article class="tool" id="baseline"><h3>The three baseline questions</h3><p class="use"><b>Use it when</b>Any significant project is about to start.</p><ol><li>What metric will move?</li><li>What is the baseline today?</li><li>How will we measure it?</li></ol><p class="fine">Ask after launch and you get an argument. Ask during scoping and you get a number.</p></article>
+      <article class="tool" id="relief"><h3>The relief filter</h3><p class="use"><b>Use it when</b>You're choosing which UX fixes to ship first.</p><p class="rank">Will a customer or a support teammate notice this changed, and feel relief?</p><p class="fine">It rules out a lot of work that is genuinely better and genuinely invisible.</p></article>
+      <article class="tool" id="order"><h3>The conflict order</h3><p class="use"><b>Use it when</b>Two good designers disagree and neither is wrong.</p><p class="rank">Safety and accessibility <span>›</span> usability <span>›</span> consistency <span>›</span> brand coherence <span>›</span> local preference</p><p class="fine">When brand expression weakens usability, translate the brand's intent instead of copying its visual treatment. <a class="more" href="note-jurisdictional.html">Read the note →</a></p></article>
+      <article class="tool" id="lifecycle"><h3>The nine stages of an AI action</h3><p class="use"><b>Use it when</b>You're designing anything where AI acts on someone's behalf.</p><ol class="flow"><li>Signal</li><li class="arrow" aria-hidden="true">→</li><li>Analysis</li><li class="arrow" aria-hidden="true">→</li><li>Recommendation</li><li class="arrow" aria-hidden="true">→</li><li>Action</li><li class="arrow" aria-hidden="true">→</li><li class="hot">Approval</li><li class="arrow" aria-hidden="true">→</li><li>Execution</li><li class="arrow" aria-hidden="true">→</li><li class="hot">Verification</li><li class="arrow" aria-hidden="true">→</li><li class="hot">Evidence</li><li class="arrow" aria-hidden="true">→</li><li class="hot">Recovery</li></ol><p class="fine">Most AI design stops at Recommendation. The last four stages are where trust is earned or lost. <a class="more" href="note-ai-ux-behaviour.html">Read the note →</a></p></article>
+      <article class="tool" id="classes"><h3>Five automation classes</h3><p class="use"><b>Use it when</b>You need to decide how much an AI feature may do alone.</p><div class="table-scroll"><table><thead><tr><th scope="col">Class</th><th scope="col">The system may</th><th scope="col">The interface must show</th></tr></thead><tbody><tr><td>Informational</td><td>Surface a finding</td><td>The finding, its source, how recent</td></tr><tr><td>Suggested</td><td>Propose; a person starts it</td><td>The proposal, the reason, the option to do nothing</td></tr><tr><td>Auto-executable</td><td>Act reversibly, then report</td><td>What changed, when, how to undo it</td></tr><tr><td>Approval-required</td><td>Prepare; a person authorises</td><td>The exact action, its reach, who approves</td></tr><tr><td>Blocked</td><td>Nothing, at any confidence</td><td>Why, and what would change that</td></tr></tbody></table></div></article>
+      <article class="tool" id="gates"><h3>Four promotion gates</h3><p class="use"><b>Use it when</b>Prototypes keep sneaking into your design system.</p><ol><li><strong>Explore.</strong> Anything goes, flagged experimental.</li><li><strong>Validate.</strong> Evidence of a recurring problem, plus a working build.</li><li><strong>Standardise.</strong> Becomes a documented pattern, with states, accessibility and metrics.</li><li><strong>Componentise.</strong> Only if a truly reusable primitive is needed.</li></ol><p class="fine">The default at every gate is no. Quality isn't the criterion; frequency is. <a class="more" href="note-promotion.html">Read the note →</a></p></article>
+      <article class="tool" id="memory"><h3>Four files for AI memory</h3><p class="use"><b>Use it when</b>You use AI on anything that has to stay true for months.</p><ol><li><strong>PROJECT:</strong> what this owns and doesn't own.</li><li><strong>MEMORY:</strong> what's true right now, including what's unresolved.</li><li><strong>DECISIONS:</strong> ratified decisions, with reason and impact.</li><li><strong>BACKLOG:</strong> what's next and what's blocking it.</li></ol><p class="fine">End every session with one rule: do not record proposals as accepted decisions.</p></article>
+      <article class="tool" id="review"><h3>The ten-point screen review</h3><p class="use"><b>Use it when</b>A screen comes in for critique.</p><ol><li>Job to be done</li><li>Pattern match</li><li>What is working</li><li>Friction</li><li>Recommended pattern</li><li>Design-system dependencies</li><li>AI and trust considerations</li><li>Edge states</li><li>Validation hypothesis</li><li>Decision candidate</li></ol></article>
+      <article class="tool" id="template"><h3>The case-study template</h3><p class="use"><b>Use it when</b>You're writing up your own work for a portfolio.</p><ol><li>One-line result, with a number</li><li>Context and your exact role, four lines at most</li><li>The real problem: what people thought it was, and what it was</li><li>Three decisions: the options, the trade-off, your call</li><li>What changed, with how each number was verified</li><li>How you used AI, and where your judgment stayed in charge</li><li>What didn't work yet</li></ol><p class="fine">Every case study on this site follows it.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>If the software is hard and the trust matters, let's talk.</h2>
+    <p class="fine" style="max-width:60ch">Open to design leadership roles, advisory work with teams building AI-native B2B products, and conversations about compliance UX.</p>
+    <div class="contact">
+      <span class="email" id="email">ramuxer@gmail.com</span>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ramuxer/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copied" id="copied" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="foot-nav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul>
+    <p class="fine">Ramamoorthy Kumar · Chennai, India · Every number on this site is labelled by how it was verified.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(email);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { out.textContent = 'Copied'; })
+        .catch(function () { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>

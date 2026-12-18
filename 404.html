@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Page not found · RK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">RK<span>.</span></a>
+    <nav aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">404 · Not found</p>
+    <h1>This page isn't on the proof sheet.</h1>
+    <p class="lede">The link may be old, or the page may have moved. Everything on the site is one click from here.</p>
+    <div class="actions">
+      <a class="btn" href="index.html">Go to the home page</a>
+      <a class="btn ghost" href="work.html">See the work</a>
+    </div>
+  </div>
+</div>
+<section aria-labelledby="doors-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="doors-h">Where to next</h2>
+      <p>Pick the door that fits why you're here.</p>
+    </div>
+    <div class="doors">
+      <a class="door" href="about.html#resume"><h3>Hiring a design leader?</h3><p>Start with how I lead and the four case studies. The full résumé is on the About page.</p><span class="go">See the résumé →</span></a>
+      <a class="door" href="work-with-me.html"><h3>Building an AI-native B2B product?</h3><p>I advise teams on AI UX, design systems that agents can use, and design orgs that scale.</p><span class="go">Work with me →</span></a>
+      <a class="door" href="path.html"><h3>Starting out in design?</h3><p>I started in ad agencies with a Fine Arts degree. The path, the toolkit and the notes are for you.</p><span class="go">See the path →</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>If the software is hard and the trust matters, let's talk.</h2>
+    <p class="fine" style="max-width:60ch">Open to design leadership roles, advisory work with teams building AI-native B2B products, and conversations about compliance UX.</p>
+    <div class="contact">
+      <span class="email" id="email">ramuxer@gmail.com</span>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ramuxer/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copied" id="copied" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="foot-nav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul>
+    <p class="fine">Ramamoorthy Kumar · Chennai, India · Every number on this site is labelled by how it was verified.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(email);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { out.textContent = 'Copied'; })
+        .catch(function () { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Workbench · RK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">RK<span>.</span></a>
+    <nav aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html" aria-current="page">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="index.html">← Home</a>
+    <p class="eyebrow" style="margin-top:14px">Workbench</p>
+    <h1>I still build.</h1>
+    <p class="lede">The market wants leaders who can drop into the file. These are the things I make with my own hands, mostly so the team has something better to design against.</p>
+  </div>
+</div>
+<section aria-labelledby="code-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="code-h">Prototypes in real code</h2><p>I prototype in code to test behaviour, states and recovery, which static mockups can't show.</p></div>
+    <div class="bench">
+      <div class="bench-item"><span class="eyebrow">React · 2026</span><h3>A Sprinto app on shadcn/ui</h3><p>A full multi-screen flow: app shell and dashboard, an evidence registry, and the AI Playground. Working code on Base UI primitives, Tailwind v4 and Next.js, not mockups.</p></div>
+      <div class="bench-item"><span class="eyebrow">React · 2026</span><h3>A document registry table</h3><p>Grouped views, sticky collapsible groups, infinite scroll, loading states and multi-level row selection. Tables are where design systems usually give up, so I start there.</p></div>
+      <div class="bench-item"><span class="eyebrow">React, Vite, Tailwind</span><h3>The RedPill prototype</h3><p>A monitors surface with saved views, a structured filter model of field plus operator plus value, real compliance records, theme switching and undo, with analytics attached.</p></div>
+    </div>
+    <p class="fine" style="margin-top:28px">Screens from current work will appear here as they're cleared for sharing.</p>
+  </div>
+</section>
+<section aria-labelledby="datum-h">
+  <div class="wrap">
+    <div class="doc">
+      <aside class="rail"><dl><div><dt>What</dt><dd>A reference build of the architecture I'm proposing for NeoGrid</dd></div><div><dt>Status</dt><dd><span class="label l-progress">In progress</span> Not the shipped system, not yet public</dd></div><div><dt>Licence</dt><dd>MIT</dd></div></dl></aside>
+      <div class="prose">
+        <h2 id="datum-h">Datum: governance you can run</h2>
+        <p>Every design leader says accessibility is part of the component contract, not a finishing pass. In Datum, it's a build failure.</p>
+        <p>The idea is two AI pipelines and one source of truth. A coding agent writes reviewed source into a repository. A runtime agent assembles UI live for a user, constrained and checked at a hard boundary. Both read the same file per component, and five artifacts are generated from it. Nothing downstream is written by hand, and the build fails on drift.</p>
+        <table><thead><tr><th scope="col">Rule</th><th scope="col">How it's enforced</th></tr></thead><tbody><tr><td>One source of truth</td><td>A drift check regenerates every artifact and fails if a committed file differs</td></tr><tr><td>Total styling control</td><td>A custom lint rule rejects raw hex, rgb and px values in component files</td></tr><tr><td>Constrained live UI only</td><td>Agents pick registered components and fill validated props. They never write markup</td></tr><tr><td>Accessibility as a gate</td><td>Contrast is checked against real theme colours, light and dark, at 4.5:1. Every component must fill in its accessibility field</td></tr></tbody></table>
+        <p>So far: 11 registry items, a data-grid subsystem with views, filters and an AI agent slot, adapters for two AI frameworks, a docs site, and an OKLCH colour space, across 12 commits.</p>
+        <blockquote>A proposal can be argued with. A red build can't.</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="ai-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="ai-h">AI that knows our rules</h2><p>How I make AI tools behave like members of the team instead of a chat window.</p></div>
+    <div class="bench">
+      <div class="bench-item"><span class="eyebrow">Skill</span><h3>neogrid-ds</h3><p>A design-system skill so AI agents build with NeoGrid's patterns, tokens and composition rules instead of inventing their own.</p></div>
+      <div class="bench-item"><span class="eyebrow">Ritual</span><h3>Four files, two rituals</h3><p>PROJECT, MEMORY, DECISIONS and BACKLOG for every system, read in a fixed order at the start of a session. At the end, one rule: never record a proposal as a decision. <a class="more" href="note-institutional-memory.html">Read the note →</a></p></div>
+      <div class="bench-item"><span class="eyebrow">Skill</span><h3>prompt-master and project instructions</h3><p>A personal prompt skill, and project instructions that keep facts, guesses and decisions apart and flag risks before anyone asks.</p></div>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="colo-h">
+  <div class="wrap">
+    <div class="doc">
+      <aside class="rail"><dl><div><dt>Built with</dt><dd>HTML, CSS and a small Python build script</dd></div><div><dt>Type</dt><dd>Archivo and IBM Plex</dd></div></dl></aside>
+      <div class="prose">
+        <h2 id="colo-h">How this site was made</h2>
+        <p>Written with the same workflow I teach the team. I gathered my own archives, wrote down every claim with how it was verified, settled conflicts between sources, and only then built pages. AI did much of the drafting and coding. I made the calls.</p>
+        <p>Every number carries a label: Shipped, Measured, In progress or Target. Work that isn't public yet stays off the site until it is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>If the software is hard and the trust matters, let's talk.</h2>
+    <p class="fine" style="max-width:60ch">Open to design leadership roles, advisory work with teams building AI-native B2B products, and conversations about compliance UX.</p>
+    <div class="contact">
+      <span class="email" id="email">ramuxer@gmail.com</span>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ramuxer/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copied" id="copied" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="foot-nav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul>
+    <p class="fine">Ramamoorthy Kumar · Chennai, India · Every number on this site is labelled by how it was verified.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(email);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { out.textContent = 'Copied'; })
+        .catch(function () { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Work with me · RK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">RK<span>.</span></a>
+    <nav aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html" aria-current="page">Work with me</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="index.html">← Home</a>
+    <p class="eyebrow" style="margin-top:14px">Work with me</p>
+    <h1>For teams where the software is hard and trust matters.</h1>
+    <p class="lede">I'm open to design leadership roles, and to advisory work with teams building AI-native B2B products. Here's where I'm most useful.</p>
+  </div>
+</div>
+<section aria-label="Where I help">
+  <div class="wrap">
+    <div class="tools">
+      <article class="tool" id="ai-ux"><h3>AI UX that earns trust</h3><p class="use"><b>Use it when</b>Your AI features demo well but don't get used, or users don't trust what they do.</p><ul><li>Map your AI surfaces against the nine stages of an AI action and find the missing ones</li><li>Give every surface an automation class and the interface it requires</li><li>Set measures for AI quality: explanations shipped, override rate, time saved</li></ul><p class="fine">From the work behind <a href="work-sprintox.html">SprintoX</a> and <a href="work-ask-ai.html">Ask AI</a>.</p></article>
+      <article class="tool" id="system"><h3>A design system that decides</h3><p class="use"><b>Use it when</b>Your design system has components but arguments still don't end, or AI tools ignore it.</p><ul><li>A written conflict order and ownership boundaries for each layer</li><li>Brand values as raw tokens, product behaviour as meaning-based tokens</li><li>A system AI agents can read and build with</li></ul><p class="fine">From the work behind <a href="work-design-system.html">NeoGrid and the stack</a>.</p></article>
+      <article class="tool" id="org"><h3>A design org that scales without you</h3><p class="use"><b>Use it when</b>Design is busy but its impact isn't visible, or everything routes through one leader.</p><ul><li>Streams with different definitions of good</li><li>An ownership ladder and the baseline questions</li><li>A research loop that runs on its own</li></ul><p class="fine">From the work behind <a href="work-design-org.html">the Sprinto design org</a>.</p></article>
+      <article class="tool" id="roles"><h3>Full-time leadership roles</h3><p class="use"><b>Use it when</b>You're hiring a head of design or design director who still builds.</p><p>I lead from inside the work: strategy, team design and hands-on prototypes in code. The <a href="about.html#resume">résumé</a> has the details.</p></article>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="start-h">How it starts</h2><p>Email me with what you're building and where it's stuck. A short note is plenty.</p></div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>If the software is hard and the trust matters, let's talk.</h2>
+    <p class="fine" style="max-width:60ch">Open to design leadership roles, advisory work with teams building AI-native B2B products, and conversations about compliance UX.</p>
+    <div class="contact">
+      <span class="email" id="email">ramuxer@gmail.com</span>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ramuxer/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copied" id="copied" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="foot-nav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul>
+    <p class="fine">Ramamoorthy Kumar · Chennai, India · Every number on this site is labelled by how it was verified.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(email);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { out.textContent = 'Copied'; })
+        .catch(function () { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>

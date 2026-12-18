@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Design system case study · RK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">RK<span>.</span></a>
+    <nav aria-label="Main"><ul><li><a href="work.html" aria-current="page">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="work.html">← Work</a>
+    <p class="eyebrow" style="margin-top:14px">Case study · Design system · Sprinto 2025–26</p>
+    <h1>A design system is an organizational decision system</h1>
+    <p class="lede">You can't build an AI-native product on an inconsistent platform. Before the intelligence came the foundations, and the rules about who decides what.</p>
+  </div>
+</div>
+<section aria-label="Results">
+  <div class="wrap">
+    <div class="section-head"><h2>Results</h2><div><p>What changed, labelled by how it was verified.</p><div class="legend" aria-label="Label key"><span class="item"><span class="label l-shipped">Shipped</span> live in the product</span><span class="item"><span class="label l-measured">Measured</span> tracked against a baseline</span><span class="item"><span class="label l-progress">In progress</span> being built</span><span class="item"><span class="label l-target">Target</span> a goal, not a result yet</span></div></div></div>
+    <div class="ledger compact"><div class="row"><div class="num">92%</div><div class="what"><b>V5 design-system coverage against a 90% target.</b></div><span class="label l-shipped">Shipped</span></div><div class="row"><div class="num">51+</div><div class="what"><b>NeoGrid components, on a shared token architecture.</b></div><span class="label l-shipped">Shipped</span></div><div class="row"><div class="num">25%</div><div class="what"><b>Faster implementation at Sprinto with NeoGrid.</b></div><span class="label l-measured">Measured</span></div><div class="row"><div class="num">7 → 3</div><div class="what"><b>Tabs in the People area after the information-architecture rebuild.</b></div><span class="label l-shipped">Shipped</span></div><div class="row"><div class="num">143 / 36,200</div><div class="what"><b>Legacy components and instances audited before migration.</b><small>40 components, about 15,000 instances, migrated by July 2025.</small></div><span class="label l-measured">Measured</span></div><div class="row"><div class="num">500+</div><div class="what"><b>Design-system support threads resolved in a quarter.</b><small>With a first response in under 24 hours.</small></div><span class="label l-measured">Measured</span></div><div class="row"><div class="num">−20%</div><div class="what"><b>Engineering tickets for UI inconsistencies.</b><small>A design QA checklist contributed to the drop.</small></div><span class="label l-measured">Measured</span></div></div>
+  </div>
+</section>
+<section aria-label="The story">
+  <div class="wrap">
+    <div class="doc">
+      <aside class="rail"><dl><div><dt>Role</dt><dd>Set the direction and governance; a designer on the team owns day-to-day system work</dd></div><div><dt>Layers</dt><dd>Constitution, NeoGrid, RedPill, Datum, Forge</dd></div><div><dt>When</dt><dd>2025–26</dd></div><div><dt>Stream</dt><dd>Simplification and design systems</dd></div></dl><ul class="toc" aria-label="On this page"><li><a href="#problem">The real problem</a></li><li><a href="#stack">The stack</a></li><li><a href="#decisions">Three decisions</a></li><li><a href="#changed">What changed</a></li><li><a href="#not-yet">What didn't work yet</a></li></ul></aside>
+      <div class="prose">
+<h2 id="problem">The real problem</h2>
+<p>NPS analysis, support tickets, customer calls and session recordings all said the same three things.</p>
+<ul>
+  <li><strong>The product's strength was invisible.</strong> Sprinto's monitoring and GRC model was genuinely advanced, but customers couldn't see how risk, policy, monitoring and evidence connected.</li>
+  <li><strong>It didn't look enterprise-ready.</strong> Against much older platforms, our answer couldn't be more flexibility. It had to look and work simpler while solving the harder case.</li>
+  <li><strong>UX problems were information-architecture problems.</strong> The People area alone had seven tabs, row clicks that behaved differently from button clicks, and drawers stacking on drawers. Not bugs. Design debt.</li>
+</ul>
+<p>Underneath sat a second problem. Most design-system arguments look like taste and are actually about jurisdiction. Two designers disagree about a button colour. Neither is wrong. What's missing is a rule about which layer gets to decide.</p>
+
+<h2 id="stack">The stack</h2>
+<p>Five layers, each with a clear job and an honest status.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Layer</th><th scope="col">What it decides</th><th scope="col">Status</th></tr></thead><tbody><tr><td><b>Constitution</b></td><td>Which layer decides what, and the order for settling conflicts</td><td>Written, version 0.1 <span class="label l-progress">In progress</span></td></tr><tr><td><b>NeoGrid</b></td><td>Tokens, components and accessibility contracts</td><td>92% coverage <span class="label l-shipped">Shipped</span></td></tr><tr><td><b>RedPill</b></td><td>How people do complex work, including agentic patterns</td><td>Framework written, prototype built <span class="label l-progress">In progress</span></td></tr><tr><td><b>Datum</b></td><td>Proves the architecture in code before asking a team to adopt it</td><td>Reference build, not shipped <span class="label l-progress">In progress</span></td></tr><tr><td><b>Forge</b></td><td>Where ideas get tested without leaking into the system</td><td>Defined, nothing shipped <span class="label l-target">Target</span></td></tr></tbody></table></div>
+<p>One rule governs all of it: <strong>a lower layer may specialise a higher layer, but must never silently contradict it.</strong> The word doing the work is "silently." Contradiction is how systems evolve. Contradiction without a marked, reasoned deviation is how they rot.</p>
+
+<h2 id="decisions">Three decisions</h2>
+<div class="decision">
+  <span class="num">Decision 1</span>
+  <h3>Write down the order for settling conflicts</h3>
+  <p>The Constitution ranks five things: safety and accessibility, then usability, then consistency, then brand coherence, then local preference. With the order written down, "what do we prefer?" becomes "which layer decides?", and that question has an answer.</p>
+  <p>It comes with a companion rule: when a brand expression weakens usability, translate the brand's intent instead of copying its visual treatment. Brand colours enter the system as raw values only. Product behaviour resolves through meaning-based tokens, so brand presence is never a reason to colour an interactive element.</p>
+  <p class="tradeoff"><b>Trade-off:</b> the brand team gives up some direct control, in exchange for a rebrand that the product can survive.</p>
+</div>
+<div class="decision">
+  <span class="num">Decision 2</span>
+  <h3>Specify AI UX as behaviour, not a visual style</h3>
+  <p>For a compliance product, trust is the product. So RedPill defines how an agentic action behaves across nine stages, and the last four are where trust is decided:</p>
+  <ol class="flow"><li>Signal</li><li class="arrow" aria-hidden="true">→</li><li>Analysis</li><li class="arrow" aria-hidden="true">→</li><li>Recommendation</li><li class="arrow" aria-hidden="true">→</li><li>Action</li><li class="arrow" aria-hidden="true">→</li><li class="hot">Approval</li><li class="arrow" aria-hidden="true">→</li><li>Execution</li><li class="arrow" aria-hidden="true">→</li><li class="hot">Verification</li><li class="arrow" aria-hidden="true">→</li><li class="hot">Evidence</li><li class="arrow" aria-hidden="true">→</li><li class="hot">Recovery</li></ol>
+  <p>Every AI surface also declares one of five automation classes (informational, suggested, auto-executable, approval-required or blocked), and the class decides the interface. Every pattern must document its trust model: evidence, source, timestamp, confidence, history and whether it can be undone.</p>
+  <p class="tradeoff"><b>Trade-off:</b> slower pattern work, and some exciting demos ruled out. We refused the sparkle, the glow and the magic button.</p>
+</div>
+<div class="decision">
+  <span class="num">Decision 3</span>
+  <h3>Prove the architecture in code before proposing it</h3>
+  <p>Datum is a reference build of the architecture I'm proposing for NeoGrid. One file per component generates five artifacts: the registry entry, the human docs, the docs for AI agents, the contract for UI an agent assembles live, and the tool manifest. The build fails on drift, on raw colour values, and on text that fails contrast.</p>
+  <p>Next to it, Forge was designed together with its containment. An internal design studio tends to grow a second, undocumented design language. Four promotion gates, each defaulting to no, stop that from happening.</p>
+  <p class="tradeoff"><b>Trade-off:</b> time spent building something that isn't the shipped product. A proposal can be argued with. A failing build can't.</p>
+</div>
+
+<h2 id="changed">What changed</h2>
+<p>NeoGrid reached 92% coverage against a 90% target, with 51+ components and a 25% faster implementation time. 12+ AI patterns now live in the system as components, not conventions. And the People area was rebuilt around one rule: reduce the number of decisions a user has to make.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Navigation</td><td>7 tabs in one area</td><td>3 tabs</td></tr><tr><td>Editing</td><td>Drawers stacking on drawers</td><td>One template modal for every edit</td></tr><tr><td>Bulk work</td><td>Row by row only</td><td>Bulk actions in tables</td></tr><tr><td>Monitors</td><td>Scattered across the area</td><td>Consolidated into member detail</td></tr><tr><td>Support</td><td>Recurring tickets</td><td>Tickets resolved without code changes</td></tr></tbody></table></div>
+
+<h2 id="not-yet">What didn't work yet</h2>
+<p>Coverage is not the same as reuse. The real test is whether an independent team can apply a pattern in a second workflow without us in the room. That review runs in January 2027.</p>
+<p>The Constitution has the same gap. A constitution with no record of settling a real dispute is a PDF. The measurement that matters next is the first time its conflict order settles an argument in one meeting instead of three.</p>
+</div>
+    </div>
+  </div>
+</section>
+<section><div class="wrap"><nav class="pager" aria-label="More case studies"><a class="prev" href="work-ask-ai.html"><span>← Previous</span><b>Conversation as the control plane</b></a><a class="next" href="work-design-org.html"><span>Next →</span><b>Designing a design org that works without me in the room</b></a></nav></div></section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>If the software is hard and the trust matters, let's talk.</h2>
+    <p class="fine" style="max-width:60ch">Open to design leadership roles, advisory work with teams building AI-native B2B products, and conversations about compliance UX.</p>
+    <div class="contact">
+      <span class="email" id="email">ramuxer@gmail.com</span>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ramuxer/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copied" id="copied" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="foot-nav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul>
+    <p class="fine">Ramamoorthy Kumar · Chennai, India · Every number on this site is labelled by how it was verified.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(email);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { out.textContent = 'Copied'; })
+        .catch(function () { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>

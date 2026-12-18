@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Field Notes · RK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">RK<span>.</span></a>
+    <nav aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html" aria-current="page">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="index.html">← Home</a>
+    <p class="eyebrow" style="margin-top:14px">Field Notes</p>
+    <h1>Working opinions from the current build.</h1>
+    <p class="lede">Some of these will age badly. That's the point of writing them down with a date. Published here first, then on LinkedIn.</p>
+  </div>
+</div>
+<section aria-labelledby="essays-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="essays-h">Essays</h2><p>Each one started as a problem inside a build and turned out to travel. That's the test of whether it was an idea or a workaround.</p></div>
+    <ul class="notes">
+      <li><h3><a href="note-ai-ux-behaviour.html">AI UX is a behavior specification, not a visual style</a></h3><span class="when">Aug 2026 · 8 min</span><p>Nine stages of an agentic action, five automation classes, and the four stages after execution where trust is decided.</p></li>
+      <li><h3><a href="note-jurisdictional.html">Most design system arguments are jurisdictional</a></h3><span class="when">Aug 2026 · 6 min</span><p>On priority orders, ownership boundaries, and why the button-colour meeting never ends.</p></li>
+      <li><h3><a href="note-institutional-memory.html">Using AI as institutional memory, not as a chat window</a></h3><span class="when">Aug 2026 · 5 min</span><p>Four files, two rituals, and one sentence that stops proposals from being recorded as decisions.</p></li>
+      <li><h3><a href="note-promotion.html">Promotion, not proliferation</a></h3><span class="when">Aug 2026 · 5 min</span><p>Why the rejects are the content, and how an internal design studio quietly builds a second design system.</p></li>
+      <li><h3>What I'd tell a designer starting today</h3><span class="label l-draft">Draft</span><p>From ad agencies in Chennai to leading a design team. Coming soon.</p></li>
+    </ul>
+  </div>
+</section>
+<section aria-labelledby="shorts-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="shorts-h">Short notes</h2><p>Less finished opinions. A paragraph each.</p></div>
+    <div class="shorts"><div class="short"><h3>AI makes production cheap and review expensive</h3><p>Everyone budgets for the speed-up. Nobody budgets for the domain expert who now has to read three times as much generated documentation. This is the cost that will quietly eat your velocity gains.</p></div><div class="short"><h3>The PRD is the wrong artefact for AI builds</h3><p>Requirements, then plan, then tasks beat a traditional PRD by a wide margin. The format matters more than the detail. A shorter, better-structured doc hallucinates less than a thorough, badly structured one.</p></div><div class="short"><h3>Never open with a blank chat box</h3><p>Structure first. Show the actions before you invite the question. Open-endedness is a capability, not an interface.</p></div><div class="short"><h3>Enterprise-ready doesn't mean complex</h3><p>Competing with twenty-year-old GRC platforms on flexibility is a losing game. Win by being the product that looks and works simpler while solving the harder case.</p></div><div class="short"><h3>A settings request is usually an undecided design</h3><p>When customers ask for a toggle, they're often telling you that you haven't made a call. Opinionated flows beat configurable ones in almost every small-business context.</p></div><div class="short"><h3>Most UX problems are IA problems in disguise</h3><p>Seven tabs, inconsistent click targets, stacking drawers. None of those are bugs. They're the accumulated cost of never deciding what the area is for.</p></div></div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>If the software is hard and the trust matters, let's talk.</h2>
+    <p class="fine" style="max-width:60ch">Open to design leadership roles, advisory work with teams building AI-native B2B products, and conversations about compliance UX.</p>
+    <div class="contact">
+      <span class="email" id="email">ramuxer@gmail.com</span>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ramuxer/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copied" id="copied" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="foot-nav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="lead.html">How I lead</a></li><li><a href="workbench.html">Workbench</a></li><li><a href="notes.html">Field Notes</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="path.html">Path</a></li><li><a href="about.html">About</a></li><li><a href="work-with-me.html">Work with me</a></li></ul>
+    <p class="fine">Ramamoorthy Kumar · Chennai, India · Every number on this site is labelled by how it was verified.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(email);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { out.textContent = 'Copied'; })
+        .catch(function () { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectEmail(); out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>
