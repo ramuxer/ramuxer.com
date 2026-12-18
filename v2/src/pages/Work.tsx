@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PageHead, Section, Table } from '../components/ui'
 import { CaseGrid } from '../components/redesign'
-import { cases } from '../content'
+import { cases, recentCases } from '../content'
 import { useTitle } from '../components/useTitle'
 
 const earlier: [string, string, string, string, string][] = [
@@ -22,8 +22,15 @@ export default function Work() {
         crumb={['Home', '/']}
         eyebrow="Work · 2008–2026"
         title="The work, named for what it proves."
-        lede="One flagship story and four deep case studies from Sprinto, where the scope is biggest and the work is AI-native. Then shorter chapters from the companies before it."
+        lede="Four recent case studies from Sprinto, told as the decisions behind them. Then the flagship story, four more from Sprinto, and shorter chapters from the companies before it."
       />
+      <Section
+        id="recent"
+        title="Recent, 2026"
+        intro={<p>Working prototypes recorded in the browser: an AI-first Home, the design system under it, a studio for testing ideas, and a research map that writes decision briefs.</p>}
+      >
+        <CaseGrid items={recentCases} />
+      </Section>
       <Section
         id="flag"
         title="Sprinto, 2024–now"

@@ -36,7 +36,7 @@ export function CaseCard({ c }: { c: Case }) {
         <span className="case-go">Read the case study</span>
       </div>
       <div className="case-media">
-        <Shot>{c.shot}</Shot>
+        {c.img ? <img className="case-shot" src={c.img} alt="" loading="lazy" /> : <Shot>{c.shot}</Shot>}
       </div>
     </Link>
   )

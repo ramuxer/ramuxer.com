@@ -22,6 +22,8 @@ import Path from './pages/Path'
 import About from './pages/About'
 import WorkWithMe from './pages/WorkWithMe'
 import NotFound from './pages/NotFound'
+import CaseStudy from './components/CaseStudy'
+import { forge, neogrid, orbit, phoenix } from './studies'
 
 export default function App() {
   const { pathname, hash } = useLocation()
@@ -41,6 +43,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
+          <Route path="/work/phoenix" element={<CaseStudy key="phoenix" s={phoenix} next={['NeoGrid: a kit that grew with the product', '/work/neogrid']} />} />
+          <Route path="/work/neogrid" element={<CaseStudy key="neogrid" s={neogrid} prev={['Phoenix: a home that tells you what’s next', '/work/phoenix']} next={['Forge Studio: forge it before we build it', '/work/forge']} />} />
+          <Route path="/work/forge" element={<CaseStudy key="forge" s={forge} prev={['NeoGrid: a kit that grew with the product', '/work/neogrid']} next={['Sprinto Orbit: from a charter to a decision', '/work/orbit']} />} />
+          <Route path="/work/orbit" element={<CaseStudy key="orbit" s={orbit} prev={['Forge Studio: forge it before we build it', '/work/forge']} next={['Three streams and a stack', '/work/three-streams-and-a-stack']} />} />
           <Route path="/work/three-streams-and-a-stack" element={<Flagship />} />
           <Route path="/work/sprintox" element={<Sprintox />} />
           <Route path="/work/ask-ai" element={<AskAi />} />

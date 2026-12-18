@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { Quote } from '../components/ui'
 import { AboutBlock, BigSection, CaseGrid, Expertise, Farm, Timeline, Wordmarks } from '../components/redesign'
-import { cases } from '../content'
+import { cases, recentCases } from '../content'
 import { useTitle } from '../components/useTitle'
 
 const headline = ['Design', 'systems', 'are', 'decision', 'systems.']
@@ -32,8 +32,10 @@ export default function Home() {
       <section id="work" className="work-zone" aria-labelledby="work-h">
         <div className="wrap">
           <h2 id="work-h" className="zone-label">
-            Selected work
+            Recent work
           </h2>
+          <CaseGrid items={recentCases} />
+          <h3 className="zone-label mt-16">More from Sprinto</h3>
           <CaseGrid items={cases} />
         </div>
       </section>
