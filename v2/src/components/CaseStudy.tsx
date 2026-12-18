@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { CaseStudyData, Clip, Fig } from '../studies'
-import { Label, Ledger, Pager } from './ui'
+import { Label, Ledger, Pager, Placeholder } from './ui'
 import { useTitle } from './useTitle'
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -31,9 +31,12 @@ function Video({ src, poster, alt, className }: { src: string; poster?: string; 
   return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="none" controls={still} aria-label={alt} />
 }
 
-function Frame({ clip, base }: { clip: Clip; base: string }) {
+function Frame({ clip, base: own }: { clip: Clip; base: string }) {
+  const base = clip.from ? `/cases/${clip.from}` : own
   const media =
-    clip.kind === 'video' ? (
+    clip.kind === 'placeholder' ? (
+      <Placeholder kind="shot">{clip.src}</Placeholder>
+    ) : clip.kind === 'video' ? (
       <Video src={`${base}/${clip.src}`} poster={clip.poster && `${base}/${clip.poster}`} alt={clip.alt} />
     ) : (
       <img src={`${base}/${clip.src}`} alt={clip.alt} loading="lazy" />
@@ -75,7 +78,7 @@ function Figs({ items }: { items: Fig[] }) {
   )
 }
 
-function Tour({ s, base }: { s: CaseStudyData; base: string }) {
+function Tour({ tour, base }: { tour: NonNullable<CaseStudyData['tour']>; base: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [at, setAt] = useState(-1)
   const jump = (t: number) => {
@@ -88,21 +91,21 @@ function Tour({ s, base }: { s: CaseStudyData; base: string }) {
     <section id="tour" className="cs-tour" aria-labelledby="tour-h">
       <div className="wrap">
         <h2 id="tour-h">The one-minute tour</h2>
-        <p className="cs-note">{s.tour.note}</p>
+        <p className="cs-note">{tour.note}</p>
         <div className="cs-frame">
           <video
             ref={ref}
-            src={`${base}/${s.tour.src}`}
-            poster={`${base}/${s.tour.poster}`}
+            src={`${base}/${tour.src}`}
+            poster={`${base}/${tour.poster}`}
             muted
             playsInline
             controls
             preload="metadata"
-            aria-label={s.tour.alt}
+            aria-label={tour.alt}
             onTimeUpdate={(e) => {
               const t = e.currentTarget.currentTime
               let k = -1
-              s.tour.beats.forEach(([, b], i) => {
+              tour.beats.forEach(([, b], i) => {
                 if (t >= b - 0.2) k = i
               })
               setAt(k)
@@ -110,7 +113,7 @@ function Tour({ s, base }: { s: CaseStudyData; base: string }) {
           />
         </div>
         <ol className="cs-beats" aria-label="Jump to a moment in the tour">
-          {s.tour.beats.map(([label, t], i) => (
+          {tour.beats.map(([label, t], i) => (
             <li key={label}>
               <button type="button" aria-current={at === i ? 'step' : undefined} onClick={() => jump(t)}>
                 <b>{i + 1}</b> {label}
@@ -126,6 +129,8 @@ function Tour({ s, base }: { s: CaseStudyData; base: string }) {
 export default function CaseStudy({ s, prev, next }: { s: CaseStudyData; prev?: [string, string]; next?: [string, string] }) {
   useTitle(`${s.title.split(':')[0]} · RK`)
   const base = `/cases/${s.slug}`
+  let n = 0
+  const tags = s.chapters.map((c) => c.kicker ?? `Decision ${++n}`)
   return (
     <>
       <section className="cs-hero" aria-labelledby="cs-h">
@@ -142,6 +147,10 @@ export default function CaseStudy({ s, prev, next }: { s: CaseStudyData; prev?: 
               <dd>{s.role}</dd>
             </div>
             <div>
+              <dt>Team</dt>
+              <dd>{s.team}</dd>
+            </div>
+            <div>
               <dt>When</dt>
               <dd>{s.when}</dd>
             </div>
@@ -152,9 +161,11 @@ export default function CaseStudy({ s, prev, next }: { s: CaseStudyData; prev?: 
           </dl>
           <Figs items={s.figures} />
           <Frame clip={s.hero} base={base} />
-          <p className="cs-jump">
-            <a href="#tour">Watch the one-minute tour</a>
-          </p>
+          {s.tour && (
+            <p className="cs-jump">
+              <a href="#tour">Watch the one-minute tour</a>
+            </p>
+          )}
         </div>
       </section>
 
@@ -164,7 +175,7 @@ export default function CaseStudy({ s, prev, next }: { s: CaseStudyData; prev?: 
             {s.chapters.map((c, i) => (
               <li key={c.id}>
                 <a href={`#${c.id}`}>
-                  <span>Decision {i + 1}</span> {c.nav}
+                  {!c.kicker && <span>{tags[i]}</span>} {c.nav}
                 </a>
               </li>
             ))}
@@ -177,14 +188,12 @@ export default function CaseStudy({ s, prev, next }: { s: CaseStudyData; prev?: 
         </div>
       </nav>
 
-      <Tour s={s} base={base} />
+      {s.tour && <Tour tour={s.tour} base={base} />}
 
       {s.chapters.map((c, i) => (
         <section id={c.id} className="cs-chapter" aria-labelledby={`${c.id}-h`} key={c.id}>
           <div className="wrap">
-            <p className="cs-kick">
-              Decision {i + 1} · {c.nav}
-            </p>
+            <p className="cs-kick">{c.kicker ?? `${tags[i]} · ${c.nav}`}</p>
             <h2 id={`${c.id}-h`}>{c.decision}</h2>
             <div className="cs-body">
               {c.body.map((p) => (
@@ -211,6 +220,7 @@ export default function CaseStudy({ s, prev, next }: { s: CaseStudyData; prev?: 
                 ))}
               </div>
             )}
+            {c.content && <div className="cs-content">{c.content}</div>}
             {c.figs && <Figs items={c.figs} />}
             {c.clips && (
               <div className={c.clips.length === 1 ? 'cs-clips one' : 'cs-clips'}>
@@ -236,7 +246,7 @@ export default function CaseStudy({ s, prev, next }: { s: CaseStudyData; prev?: 
           <p className="cs-kick">By the numbers</p>
           <h2 id="numbers-h">What it adds up to</h2>
           <Ledger rows={s.numbers.map((f) => ({ num: f.num, what: f.what, small: f.source, label: f.label }))} />
-          <p className="cs-note">{s.sourceNote}</p>
+          {s.sourceNote && <p className="cs-note">{s.sourceNote}</p>}
         </div>
       </section>
 
@@ -261,7 +271,7 @@ export default function CaseStudy({ s, prev, next }: { s: CaseStudyData; prev?: 
         <div className="wrap">
           <p className="cs-kick">Not yet</p>
           <h2 id="not-yet-h">What isn’t proven yet</h2>
-          <p className="cs-body">{s.notYet}</p>
+          <div className="cs-body">{typeof s.notYet === 'string' ? <p>{s.notYet}</p> : s.notYet}</div>
         </div>
       </section>
 

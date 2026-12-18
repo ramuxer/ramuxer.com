@@ -1,12 +1,14 @@
 // Decision-led case studies (2026-12). One data object per case study, rendered by components/CaseStudy.tsx.
 // Copy and figures come from RK's case-study kits (RK OS/case-studies-kit/<slug>/page-text.md and story.md).
 // Keep every figure, its label and its source as written there. Never add a number that isn't in the kit.
+import type { ReactNode } from 'react'
 import type { Evidence } from './data'
 
 export type Fig = { num: string; what: string; label: Evidence; source?: string }
 export type Clip = {
-  kind: 'video' | 'image'
-  src: string // file name inside /cases/<slug>/
+  kind: 'video' | 'image' | 'placeholder'
+  src: string // file name inside /cases/<slug>/ (for a placeholder: what the picture should show)
+  from?: string // another case study's media folder, when a clip is reused
   poster?: string // video poster, same folder
   alt: string // what the clip or picture shows, for screen readers
   title?: string // small bar label on the browser frame
@@ -16,12 +18,14 @@ export type Clip = {
 export type Chapter = {
   id: string
   nav: string // short label for the chapter bar
+  kicker?: string // set for a chapter that isn't a decision (the problem, what changed); it isn't numbered
   decision: string // the decision, as a headline
   body: string[]
   tradeoff?: string
   points?: { title: string; text: string; tradeoff?: string }[]
   figs?: Fig[]
   clips?: Clip[]
+  content?: ReactNode // tables, diagrams and quotes kept from the older case studies
 }
 export type CaseStudyData = {
   slug: string
@@ -30,20 +34,21 @@ export type CaseStudyData = {
   title: string
   lede: string
   role: string
+  team: string
   when: string
   stack: string
   figures: Fig[] // three, shown in the hero
   hero: Clip
-  tour: { src: string; poster: string; alt: string; beats: [string, number][]; note: string }
+  tour?: { src: string; poster: string; alt: string; beats: [string, number][]; note: string }
   chapters: Chapter[]
   phone?: Clip
   numbers: Fig[]
   lessons: { title: string; text: string }[]
-  notYet: string
-  sourceNote: string
+  notYet: ReactNode
+  sourceNote?: string
   colour: string // card colour on Home and Work
-  cardShot: string // poster used on the card
-  cardProof: string
+  cardShot?: string // poster used on the card
+  cardProof?: string
 }
 
 const fact = (num: string, what: string, source: string): Fig => ({ num, what, label: 'research', source })
@@ -56,6 +61,7 @@ export const phoenix: CaseStudyData = {
   title: 'Phoenix: a home that tells you what’s next',
   lede: 'We rebuilt how a compliance team starts its week, so there’s one place to see what changed, what needs you and what the AI did.',
   role: 'Principal product designer and design engineer',
+  team: 'Just me, end to end',
   when: '21 Aug – 9 Dec 2026',
   stack: 'React · NeoGrid · AG-UI · Claude Code · Figma',
   figures: [
@@ -180,6 +186,7 @@ export const neogrid: CaseStudyData = {
   title: 'NeoGrid: a kit that grew with the product',
   lede: 'New Phoenix screens kept needing parts that didn’t exist yet. So we built them once, in one shared kit, and gave each one a live demo you can press.',
   role: 'Principal product designer and design engineer',
+  team: '4 designers, with engineers',
   when: '12 Oct – 4 Nov 2026 · V2.5.3 to V3.1',
   stack: 'React 18 · no build step · Brand Book 2.0',
   figures: [proto('96 → 168', 'components'), proto('37 → 71', 'patterns'), proto('23 days', '12 Oct to 4 Nov')],
@@ -262,10 +269,11 @@ export const neogrid: CaseStudyData = {
 export const forge: CaseStudyData = {
   slug: 'forge',
   to: '/work/forge',
-  kicker: 'Research operations · Sprinto 2026',
+  kicker: 'Research operations · My proposal to Sprinto, 2026',
   title: 'Forge Studio: forge it before we build it',
   lede: 'An idea used to take weeks to become something you could click. Here it takes an afternoon, and it comes back with evidence.',
-  role: 'Design and build',
+  role: 'Idea, design and build',
+  team: 'My own initiative, pitched to Sprinto',
   when: 'Aug 2026',
   stack: 'Vanilla JS · Sprinto brand · Claude',
   figures: [proto('3', 'builds against one hypothesis'), proto('10', 'test sessions behind the scores'), proto('1', 'decision, with its reasoning kept')],
@@ -347,7 +355,7 @@ export const forge: CaseStudyData = {
     proto('1', 'decision, with its reasoning kept'),
   ],
   lessons: [],
-  notYet: 'Forge isn’t wired to NeoGrid components yet, and no real experiment has run through it end to end. The Access Review experiment runs on example data, and Build C hasn’t been tested.',
+  notYet: 'Forge is still my proposal to Sprinto, not a tool the team uses. It isn’t wired to NeoGrid components yet, and no real experiment has run through it end to end. The Access Review experiment runs on example data, and Build C hasn’t been tested.',
   sourceNote: 'Recorded from the working prototype. Figures are from the example experiment inside it.',
   colour: '#1B2557',
   cardShot: 'c1-experiment.jpg',
@@ -357,10 +365,11 @@ export const forge: CaseStudyData = {
 export const orbit: CaseStudyData = {
   slug: 'orbit',
   to: '/work/orbit',
-  kicker: 'AI product · Sprinto 2026',
+  kicker: 'AI product · My proposal to Sprinto, 2026',
   title: 'Sprinto Orbit: from a charter to a decision',
   lede: 'Everyone kept asking who buys and why. Orbit puts the answer, and the evidence behind it, one click away.',
-  role: 'Design and build',
+  role: 'Idea, design and build',
+  team: 'My own initiative, pitched to Sprinto',
   when: 'Nov 2026',
   stack: 'React 19 · NeoGrid · Claude',
   figures: [proto('268', 'signals, each with its source'), proto('61', 'GRC use cases mapped'), proto('5', 'customer mindsets')],
@@ -446,7 +455,7 @@ export const orbit: CaseStudyData = {
     proto('25', 'use cases where two mindsets collide'),
   ],
   lessons: [],
-  notYet: 'Orbit has one data snapshot, so “rising” doesn’t mean anything yet. Sign-in and a second data refresh come next.',
+  notYet: 'Orbit is still my proposal to Sprinto, not a tool the team uses. It has one data snapshot, so “rising” doesn’t mean anything yet. Sign-in and a second data refresh come next.',
   sourceNote: 'Recorded from a copy with fictional company names and generic analyst labels.',
   colour: '#4A3311',
   cardShot: 's1-overview.jpg',
