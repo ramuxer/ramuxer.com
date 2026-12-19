@@ -1,52 +1,102 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
-import { Quote } from '../components/ui'
-import { AboutBlock, BigSection, CaseGrid, Expertise, Farm, Timeline, Wordmarks } from '../components/redesign'
-import { cases, recentCases } from '../content'
+import { Label, Quote } from '../components/ui'
+import { AboutBlock, BigSection, CaseGrid, Timeline, Wordmarks } from '../components/redesign'
+import { BOOK_CALL, RESUME_PDF } from '../components/HeaderControls'
+import { cases, principles, recentCases, type Case } from '../content'
+import { homeReceipts } from '../data'
 import { useTitle } from '../components/useTitle'
 
-const headline = ['Design', 'systems', 'are', 'decision', 'systems.']
+// 2026-12 refresh, hero angle A (approved by RK 2026-12-19). Plan: project files portfolio-refresh/02-refresh-plan.md.
+const headline = ['I', 'design', 'AI', 'products', 'people', 'trust,', 'and', 'build', 'them', 'myself.']
+
+// Proof strip: three numbers, each with its label, copied from the case studies.
+const proof = ['5–6 hrs → 40 min', '15+', '25%'].map((n) => homeReceipts.find((r) => r.num === n)!)
+
+// Selected work: shipped and measured work first, then Phoenix (built alone, prototype figures).
+const byPath = (to: string) => [...cases, ...recentCases].find((c) => c.to === to)!
+const selected: Case[] = [
+  { ...byPath('/work/sprintox'), wide: true },
+  { ...byPath('/work/ask-ai'), wide: false },
+  { ...byPath('/work/design-system'), wide: false },
+  { ...byPath('/work/phoenix'), wide: true },
+]
 
 export default function Home() {
   useTitle('Ramamoorthy Kumar · RK')
   return (
     <>
-      <section className="hero-xl" aria-labelledby="hero-h">
+      <section className="hero-xl hero-a" aria-labelledby="hero-h">
         <div className="wrap">
+          <p className="hero-eyebrow">Ramamoorthy Kumar (RK) · Product design leader</p>
           <h1 id="hero-h" aria-label={headline.join(' ')}>
             {headline.map((w, i) => (
               <Fragment key={w + i}>
-                <span className="w" style={{ animationDelay: `${120 + i * 110}ms` }} aria-hidden="true">
+                <span className="w" style={{ animationDelay: `${120 + i * 70}ms` }} aria-hidden="true">
                   {w}
                 </span>{' '}
               </Fragment>
             ))}
           </h1>
           <p className="hero-intro">
-            I&rsquo;m a product design leader building decision systems for products, for AI, and for the teams that ship both. Right now I lead 8 designers at{' '}
-            <strong>Sprinto</strong>, an AI-first compliance platform. Eighteen years in, I still build them myself.
+            Product design leader for complex B2B and AI-native SaaS, now at <strong>Sprinto</strong>. I set direction, lead the team, and still prototype in real code.
           </p>
+          <div className="hero-ctas">
+            <a className="btn" href={BOOK_CALL} target="_blank" rel="noopener">
+              Book a 30-minute call
+            </a>
+            {RESUME_PDF && (
+              <a className="btn ghost" href={RESUME_PDF} download>
+                Download résumé (PDF)
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="proof-strip" aria-label="Proof in numbers">
+        <div className="wrap">
+          <dl className="proof-grid">
+            {proof.map((r) => (
+              <div key={r.num}>
+                <dt>{r.num}</dt>
+                <dd>
+                  {r.what} <Label kind={r.label} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="proof-legend">
+            Every number on this site is labelled by how it was verified: Shipped is live in the product, Measured is tracked against a baseline, Prototype is
+            measured in a working prototype, not production.
+          </p>
+          <Wordmarks />
         </div>
       </section>
 
       <section id="work" className="work-zone" aria-labelledby="work-h">
         <div className="wrap">
           <h2 id="work-h" className="zone-label">
-            Recent work
+            Selected work
           </h2>
-          <CaseGrid items={recentCases} />
-          <h3 className="zone-label mt-16">More from Sprinto</h3>
-          <CaseGrid items={cases} />
+          <CaseGrid items={selected} />
+          <p className="work-more">
+            Also: <Link className="text-link" to="/work/neogrid">NeoGrid, the kit under Phoenix</Link> ·{' '}
+            <Link className="text-link" to="/work/forge">Forge</Link> and <Link className="text-link" to="/work/orbit">Orbit</Link>, two proposals I built for Sprinto ·{' '}
+            <Link className="text-link" to="/work/earlier">Earlier work at Chargebee, Yubi and Birdeye</Link> · <Link className="text-link" to="/work">All work</Link>
+          </p>
         </div>
       </section>
 
-      <BigSection id="experience" title="Experience" aside={<Link className="text-link" to="/work/earlier">The earlier work in detail</Link>}>
-        <Timeline />
-        <Wordmarks />
-      </BigSection>
-
-      <BigSection id="expertise" title="Expertise">
-        <Expertise />
+      <BigSection id="principles" title="How I design systems and AI">
+        <div className="expertise">
+          {principles.map((p) => (
+            <div key={p.title}>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))}
+        </div>
       </BigSection>
 
       <section id="about" className="big" aria-labelledby="about-h">
@@ -55,20 +105,8 @@ export default function Home() {
         </div>
       </section>
 
-      <BigSection
-        id="lead"
-        title="How I lead"
-      >
-        <div className="two-col">
-          <p>
-            Most design leaders can show an org model or a design system. To me they&rsquo;re the same argument at two altitudes. The team runs in three streams with
-            different definitions of good, and each designer is levelled by the question they own: a solution, a workflow, a problem, then a business outcome.
-          </p>
-          <p>
-            Before any significant work starts we answer three questions: what metric moves, what&rsquo;s the baseline today, and how will we measure it. If that sounds
-            like your kind of team, <Link className="text-link" to="/lead">read how I lead</Link>.
-          </p>
-        </div>
+      <BigSection id="experience" title="Experience" aside={<Link className="text-link" to="/lead">How I lead</Link>}>
+        <Timeline />
       </BigSection>
 
       <BigSection id="said" title="What people say">
@@ -83,7 +121,7 @@ export default function Home() {
         </div>
       </BigSection>
 
-      <BigSection id="notes" title="Field Notes" aside={<Link className="text-link" to="/notes">All Field Notes</Link>}>
+      <BigSection id="notes" title="Writing" aside={<Link className="text-link" to="/notes">All writing</Link>}>
         <ul className="notes">
           <li>
             <h3><Link to="/notes/ai-ux-behaviour">AI UX is a behavior specification, not a visual style</Link></h3>
@@ -95,16 +133,7 @@ export default function Home() {
             <span className="when">Aug 2026 · 6 min</span>
             <p>Why the button-colour meeting never ends, and the five-item order that settles it in ninety seconds.</p>
           </li>
-          <li>
-            <h3><Link to="/notes/institutional-memory">Using AI as institutional memory, not as a chat window</Link></h3>
-            <span className="when">Aug 2026 · 5 min</span>
-            <p>Four files, two rituals, and one sentence that stops proposals from being recorded as decisions.</p>
-          </li>
         </ul>
-      </BigSection>
-
-      <BigSection id="farm" title="Off the clock">
-        <Farm />
       </BigSection>
     </>
   )

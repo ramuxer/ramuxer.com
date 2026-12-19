@@ -4,6 +4,7 @@ import { Check, ChevronDown, Download01, Mail01, Monitor01, Moon01, Sun } from '
 
 export const EMAIL = 'ramuxer@gmail.com'
 export const LINKEDIN = 'https://www.linkedin.com/in/ramuxer/'
+export const BOOK_CALL = 'https://calendly.com/ramuxer/30min'
 // Built from v2/resume/resume.html by `node resume/build-pdf.mjs`. Set to null to fall back to the About page.
 export const RESUME_PDF: string | null = '/ramamoorthy-kumar-resume.pdf'
 

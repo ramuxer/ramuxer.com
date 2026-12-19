@@ -126,16 +126,22 @@ export function AboutBlock() {
         alt="Black-and-white portrait of RK in a white shirt, seated at a white table, a white brushstroke painted across his eyes"
       />
       <div className="about-copy">
-        <h2 id="about-h">So, who&rsquo;s RK?</h2>
+        <h2 id="about-h">About and leadership</h2>
         <p>
-          I lead product design for complex B2B systems, where trust and operational depth matter more than polish. I&rsquo;m from Chennai, Fine Arts trained and
-          self-taught in software. My father was a typographic artist, which may explain why I still care how a number is labelled.
+          I lead product design for complex B2B systems, where trust and operational depth matter more than polish. At Sprinto, an AI-first compliance platform, I run
+          the design team in three streams: new products and AI, core product, and simplification. Each designer is levelled by the question they own: a solution, a
+          workflow, a problem, then a business outcome.
         </p>
         <p>
-          Eighteen years in, from ad agencies to billing, lending, payments, reputation and now compliance, I still build things myself: prototypes in real code, design
-          systems you can run, and AI that knows our rules.
+          Before Sprinto, I built design functions and design systems from zero at Sprouts.ai and Yubi, was the sole designer on Appointments at Birdeye, and joined
+          Chargebee as employee #43. 20+ years in, Fine Arts trained and self-taught in software, I still build: prototypes in real code, design systems you can run,
+          and AI that knows the rules.
         </p>
         <p>
+          <Link className="text-link" to="/lead">
+            How I lead
+          </Link>{' '}
+          ·{' '}
           <Link className="text-link" to="/about">
             More about me and the résumé
           </Link>

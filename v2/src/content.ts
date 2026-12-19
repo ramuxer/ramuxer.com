@@ -116,6 +116,14 @@ export const expertise = [
   { title: 'Complex B2B', text: 'Compliance, billing, lending and payments: products where the software is hard and the trust matters.' },
 ]
 
+// Home "How I design systems and AI" (2026-12 refresh). Each under 40 words.
+export const principles = [
+  { title: 'Let the AI draft. Make a person decide.', text: 'The AI shows what it read, drafts an answer, then stops. Nothing lands on the record until a person answers each decision and says why.' },
+  { title: 'Unknown is a state.', text: '“Couldn’t check” never counts as passing or failing. Honest numbers can look worse than one tidy percentage, and that’s how people learn to trust them.' },
+  { title: 'Put the rule in code, not in a guideline.', text: 'The fixes that lasted were built into the components. Rules that lived only in a document got forgotten the first time someone was in a hurry.' },
+  { title: 'Every number carries its source.', text: 'Before significant work starts, we agree what metric moves, what the baseline is and how we’ll measure it. Every figure on this site is labelled by how it was verified.' },
+]
+
 // The four 2026-12 case studies, shown first on Home and Work.
 export const recentCases: Case[] = newStudies.map((st, i) => ({
   to: st.to,

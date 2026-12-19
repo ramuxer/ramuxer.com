@@ -1,6 +1,7 @@
 // Ported from the static about.html. Edit the content here; the static file is no longer the source.
 import { Link } from 'react-router-dom'
 import { useTitle } from '../components/useTitle'
+import { BigSection, Farm } from '../components/redesign'
 
 export default function About() {
   useTitle("About · RK")
@@ -21,7 +22,7 @@ export default function About() {
             <div className="prose">
               <h2 id="story-h">The short version</h2>
               <p>My father was a typographic artist. That's where the craft obsession comes from.</p>
-              <p>Eighteen years in, the work has changed shape three times. I started in graphic design and web. Then SaaS platforms and design systems. Now: systems that reason, act, and have to earn a customer's trust before they're allowed to act on their behalf.</p>
+              <p>20+ years in, the work has changed shape three times. I started in graphic design and web. Then SaaS platforms and design systems. Now: systems that reason, act, and have to earn a customer's trust before they're allowed to act on their behalf.</p>
               <p>What I believe, after all of it:</p>
               <ul>
                 <li>A design system isn't a component library. It's an organizational decision system.</li>
@@ -43,6 +44,10 @@ export default function About() {
           </div>
         </div>
       </section>
+      <BigSection id="off-the-clock" title="Off the clock">
+        <Farm />
+      </BigSection>
+
       <section id="resume" aria-labelledby="resume-h">
         <div className="wrap">
           <div className="section-head"><h2 id="resume-h">Résumé</h2><p>Design leader for AI-native products and design systems in B2B SaaS. Built 4+ design systems from scratch and mentored 30+ designers.</p></div>
