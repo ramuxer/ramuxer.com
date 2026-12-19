@@ -140,6 +140,7 @@ export const companies: Company[] = [
           'The concept did two jobs. It showed people where the product was heading, and it gave me a reason to build a design system in parallel, so the new screens were made from real components rather than one-offs.',
         ],
         shot: 'The app revamp concept',
+        img: '/companies/sprouts/concept.webp',
       },
       {
         id: 'revamp',
@@ -157,6 +158,7 @@ export const companies: Company[] = [
         ],
         viz: <Steps label="Revamp 3.0, step by step" items={[['Audit', 'Review the existing experience with the cross-functional team.'], ['Prioritise', 'Pick the fixes customers notice first.'], ['Ship', 'Revamp the UI and UX in three months.'], ['Show', 'Demo it to users and investors with confidence.']]} />,
         shot: 'Revamp 3.0, before and after',
+        img: '/companies/sprouts/revamp.webp',
       },
       {
         id: 'side-pane',
@@ -166,6 +168,7 @@ export const companies: Company[] = [
           'After release, the question became where else the same component belonged, so more of the product could add context the same way.',
         ],
         shot: 'The right side pane',
+        img: '/companies/sprouts/sidepane.webp',
       },
       {
         id: 'webpages',
@@ -173,18 +176,21 @@ export const companies: Company[] = [
         body: ['A feature new to the product category: it reads a customer’s website pages and sorts them by visitor interest and how likely they are to convert, so marketing can plan for each stage of the funnel.'],
         viz: <Funnel />,
         shot: 'The Webpages feature',
+        img: '/companies/sprouts/webpages.webp',
       },
       {
         id: 'dashboards',
         title: 'Dashboards for visitors and campaigns',
         body: ['A dashboard that puts website-visitor and campaign data in one place, with real-time monitoring and detailed analytics, so teams decide from what is happening now.'],
         shot: 'The new dashboards',
+        img: '/companies/sprouts/dashboards.webp',
       },
       {
         id: 'website',
         title: 'A website that matches the product',
         body: ['After the app work, the website looked like a different company. I designed a new concept, gathered feedback, then made it live, so the brand people met first matched the product they used.'],
         shot: 'The website revamp',
+        img: '/companies/sprouts/website.webp',
       },
     ],
     lesson: 'A recommendation a salesperson doesn’t trust is worse than no recommendation. They’ll work around it, and now you’ve added a step.',
@@ -202,6 +208,7 @@ export const companies: Company[] = [
     stats: [
       { num: '−50%', what: 'Design handoff rate after design tokens', label: 'measured' },
       { num: '10%', what: 'User adoption driven by the checkout redesign', label: 'measured' },
+      { num: '$100M+', what: 'Birdeye growth that the Appointments and Payments work helped drive', label: 'measured' },
     ],
     owned: ['Product experience across Appointments and Payments', 'Customer engagement workflows', 'Analytics and insights UX', 'Contributions to the design systems team'],
     shipped: ['Appointments, owned 0 to 1 as the only designer', 'A custom checkout for the Payments product', 'Design tokens across the system', 'AI features across Appointments and Payments'],
@@ -215,6 +222,7 @@ export const companies: Company[] = [
         ],
         viz: <Steps label="How Appointments was built" items={[['Scope', 'Learn what the product must do and what stakeholders expect.'], ['Explore', 'Concept several solutions against those expectations.'], ['Test', 'Take feedback from users and stakeholders on each round.'], ['Launch', 'Ship it, then stay with engineering through the details.']]} />,
         shot: 'Appointments scheduling screens',
+        img: '/companies/birdeye/appointments.webp',
       },
       {
         id: 'payments',
@@ -224,6 +232,7 @@ export const companies: Company[] = [
           'The custom checkout let Birdeye customers take payments with in-house options as well as the ones already offered, such as cards and PayPal. The work meant thinking through every touchpoint with the other products, and designing, testing and debugging alongside the team.',
         ],
         shot: 'Payments and the custom checkout',
+        img: '/companies/birdeye/payments.webp',
       },
       {
         id: 'tokens',
@@ -295,6 +304,7 @@ export const companies: Company[] = [
         ],
         viz: <Compare label="Implementation time" before={['3 months', 'Implementation time before the design system.']} after={['4 weeks', 'Implementation time after it. Measured.']} />,
         shot: 'The CredAvenue design system',
+        img: '/companies/yubi/system.webp',
       },
       {
         id: 'results',
@@ -304,6 +314,7 @@ export const companies: Company[] = [
           'The first product target was customer onboarding, a long form full of questions. Quick iterations moved it toward self-serve onboarding for borrowers and investors. Then came a brand and layout refresh, and a design system for both the app and marketing.',
         ],
         shot: 'Onboarding, the app and the website',
+        img: '/companies/yubi/results.webp',
       },
     ],
     lesson: 'Standing up user research and UX writing as named disciplines, not things a product designer does on the side, is the decision I’d repeat everywhere. It changes what the company thinks design is for.',
