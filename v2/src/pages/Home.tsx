@@ -6,6 +6,7 @@ import { BOOK_CALL, RESUME_PDF } from '../components/HeaderControls'
 import { cases, principles, recentCases, type Case } from '../content'
 import { homeReceipts } from '../data'
 import { useTitle } from '../components/useTitle'
+import { LazyAiStates, LazyTokens } from '../components/demos'
 
 // 2026-12 refresh, hero angle A (approved by RK 2026-12-19). Plan: project files portfolio-refresh/02-refresh-plan.md.
 const headline = ['I', 'design', 'AI', 'products', 'people', 'trust,', 'and', 'build', 'them', 'myself.']
@@ -96,6 +97,23 @@ export default function Home() {
               <p>{p.text}</p>
             </div>
           ))}
+        </div>
+      </BigSection>
+
+      <BigSection id="try" title="Try it">
+        <div className="demos">
+          <figure>
+            <figcaption>
+              <b>An agent run, state by state.</b> Step through what a person sees while the AI reads, drafts, waits for a decision or can&rsquo;t check.
+            </figcaption>
+            <LazyAiStates />
+          </figure>
+          <figure>
+            <figcaption>
+              <b>One component, three token switches.</b> Change theme, density and radius. The component code doesn&rsquo;t change; only the tokens do.
+            </figcaption>
+            <LazyTokens />
+          </figure>
         </div>
       </BigSection>
 

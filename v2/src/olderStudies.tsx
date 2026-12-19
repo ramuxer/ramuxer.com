@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { Stack } from './components/diagrams'
 import { Flow, Label, Ledger, Quote, Table, Todo } from './components/ui'
 import { LadderTable, StreamsTable } from './pages/shared'
+import { LazyTokens } from './components/demos'
 import type { CaseStudyData, Clip } from './studies'
 
 const ph = (what: string, caption: [string, string]): Clip => ({ kind: 'placeholder', src: what, alt: what, caption })
@@ -404,6 +405,7 @@ export const designSystemStudy: CaseStudyData = {
         'It comes with a companion rule: when a brand expression weakens usability, translate the brand’s intent instead of copying its visual treatment. Brand colours enter the system as raw values only. Product behaviour resolves through meaning-based tokens, so brand presence is never a reason to colour an interactive element.',
       ],
       tradeoff: 'the brand team gives up some direct control, in exchange for a rebrand that the product can survive.',
+      content: <LazyTokens />,
       clips: [{ kind: 'video', from: 'neogrid', src: '06-dark-theme.mp4', poster: '06-dark-theme.jpg', title: 'NeoGrid · tokens', alt: 'Switching the NeoGrid docs site to dark theme on the Workflow run page', caption: ['Meaning-based tokens.', 'One switch, the same tokens. From the NeoGrid case study.'] }],
     },
     {

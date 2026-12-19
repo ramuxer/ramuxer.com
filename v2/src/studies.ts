@@ -1,7 +1,8 @@
 // Decision-led case studies (2026-12). One data object per case study, rendered by components/CaseStudy.tsx.
 // Copy and figures come from RK's case-study kits (RK OS/case-studies-kit/<slug>/page-text.md and story.md).
 // Keep every figure, its label and its source as written there. Never add a number that isn't in the kit.
-import type { ReactNode } from 'react'
+import { createElement, type ReactNode } from 'react'
+import { LazyAiStates, LazyForgeLoop, LazyPhoenixIa, LazyPhoenixRules } from './components/demos'
 import type { Evidence } from './data'
 
 export type Fig = { num: string; what: string; label: Evidence; source?: string }
@@ -116,6 +117,7 @@ export const phoenix: CaseStudyData = {
         'Underneath, one shared model of every record: your systems feed one record contract, one registry of nine kinds, and capability records for controls, risks and decisions. On top, a Home that leads with what changed and the single next step.',
         'Six design decisions carry it. Each one has a cost, and the cost is written down next to it.',
       ],
+      content: createElement(LazyPhoenixIa),
       points: [
         { title: 'Four destinations', text: 'Every page answers one of four questions. The rest is a filter or ⌘K away.', tradeoff: 'Teams lose “their” module by name. Per-type record tabs give it back.' },
         { title: 'One record model', text: 'Record pages are generated from one capability matrix, so new types need no new screens.', tradeoff: 'One shared table has a slot budget: finite columns that mean different things per row.' },
@@ -134,6 +136,7 @@ export const phoenix: CaseStudyData = {
       nav: 'The AI and you',
       decision: 'Let the AI draft, and make a person decide',
       body: ['The AI shows what it read, drafts an answer, then stops. Nothing lands on the record until a person answers each decision and says why.'],
+      content: createElement(LazyAiStates),
       clips: [
         { kind: 'video', src: '04-lands-filtered.mp4', poster: '04-lands-filtered.jpg', alt: 'Pressing Open on exceptions to decide, landing on the two pending exceptions, then pressing Show all', caption: ['It lands where it says.', '“2 exceptions to decide” opens exactly those two. Show all widens it.'] },
         { kind: 'video', src: '05-ai-answer.mp4', poster: '05-ai-answer.jpg', alt: 'Typing Show my failing controls to Sprinto AI and getting a table of the 2 failing controls, with what it read', caption: ['The AI shows its working.', 'It says what it read: control records, 2 matched.'] },
@@ -149,6 +152,7 @@ export const phoenix: CaseStudyData = {
         'Each rule is enforced in code, not a style guide: five states per widget so nothing ever just goes blank, figures that only enter a sentence with their source attached, and a reassign that shows the diff before anything moves.',
         'Then every action got clicked and its landing page checked.',
       ],
+      content: createElement(LazyPhoenixRules),
       figs: [
         proto('4,489', 'checks in the regression suite; the table suite still passes all 497 on V61'),
         proto('3,299', 'design-system checks pressed, 0 failed'),
@@ -302,6 +306,7 @@ export const forge: CaseStudyData = {
         'Good ideas waited weeks for a picture. Everything had to go through a document, a meeting and a design request before anyone could tell whether the idea was any good, and then it was judged on opinions in a review.',
         'In Forge, an idea moves through six steps in an afternoon: context, hypothesis, build, simulate, validate and decide.',
       ],
+      content: createElement(LazyForgeLoop),
     },
     {
       id: 'builds',
