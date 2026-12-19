@@ -13,16 +13,16 @@ export function CareerCards() {
   return (
     <ul className="career-cards" aria-label="Career at a glance">
       <li className="cc cc-years">
-        <h2>20+ years of crafting.</h2>
-        <p>Across 20+ years of crafting, I have evolved from a</p>
+        <h2>20+ years of crafting…</h2>
+        <p>I started out as a</p>
         <p className="cc-path">
           <em>Graphic Designer</em>
           <span aria-hidden="true">↓</span>
           <span className="sr-only">to</span>
           <em>Design Leader</em>
         </p>
-        <p>helping organisations build AI-first products.</p>
-        <Link className="cc-link" to="/path">View journey ↓</Link>
+        <p>building teams and helping organizations to build AI-first products.</p>
+        <Link className="cc-link" to="/path">See how I got here ↓</Link>
       </li>
       <li className="cc cc-mentor">
         <h2>30+ designers</h2>
