@@ -3,16 +3,14 @@ import { Link } from 'react-router-dom'
 import { Label, Quote } from '../components/ui'
 import { AboutBlock, BigSection, CaseGrid, Timeline, Wordmarks } from '../components/redesign'
 import { BOOK_CALL, RESUME_PDF } from '../components/HeaderControls'
-import { cases, principles, recentCases, type Case } from '../content'
-import { homeReceipts } from '../data'
+import { cases, principles, recentCases, sprintoMetrics, type Case } from '../content'
+import { CareerCards } from '../components/home/CareerCards'
 import { useTitle } from '../components/useTitle'
 import { LazyAiStates, LazyTokens } from '../components/demos'
 
 // 2026-12 refresh, hero angle A (approved by RK 2026-12-19). Plan: project files portfolio-refresh/02-refresh-plan.md.
 const headline = ['I', 'design', 'AI', 'products', 'people', 'trust,', 'and', 'build', 'them', 'myself.']
 
-// Proof strip: three numbers, each with its label, copied from the case studies.
-const proof = ['5–6 hrs → 40 min', '15+', '25%'].map((n) => homeReceipts.find((r) => r.num === n)!)
 
 // Selected work: shipped and measured work first, then Phoenix (built alone, prototype figures).
 const byPath = (to: string) => [...cases, ...recentCases].find((c) => c.to === to)!
@@ -52,14 +50,25 @@ export default function Home() {
               </a>
             )}
           </div>
+          <CareerCards />
         </div>
       </section>
 
-      <section className="proof-strip" aria-label="Proof in numbers">
+      <section id="work" className="big" aria-labelledby="work-h">
         <div className="wrap">
-          <dl className="proof-grid">
-            {proof.map((r) => (
-              <div key={r.num}>
+          <div className="big-head">
+            <h2 id="work-h">My current work</h2>
+            <div className="big-aside">
+              <Link className="text-link" to="/work/sprinto">Everything from Sprinto</Link>
+            </div>
+          </div>
+          <p className="current-intro">
+            Principal Product Designer at <strong>Sprinto</strong>, an AI-first compliance platform, since August 2024. I lead 8 designers across three streams: new
+            products and AI, core product, and simplification. Here&rsquo;s what that has added up to so far.
+          </p>
+          <dl className="proof-grid current-grid">
+            {sprintoMetrics.map((r) => (
+              <div key={r.num + r.what}>
                 <dt>{r.num}</dt>
                 <dd>
                   {r.what} <Label kind={r.label} />
@@ -71,15 +80,7 @@ export default function Home() {
             Every number on this site is labelled by how it was verified: Shipped is live in the product, Measured is tracked against a baseline, Prototype is
             measured in a working prototype, not production.
           </p>
-          <Wordmarks />
-        </div>
-      </section>
-
-      <section id="work" className="work-zone" aria-labelledby="work-h">
-        <div className="wrap">
-          <h2 id="work-h" className="zone-label">
-            Selected work
-          </h2>
+          <h3 className="zone-label mt-16">Selected case studies</h3>
           <CaseGrid items={selected} />
           <p className="work-more">
             Also: <Link className="text-link" to="/work/neogrid">NeoGrid, the kit under Phoenix</Link> ·{' '}
@@ -125,6 +126,7 @@ export default function Home() {
 
       <BigSection id="experience" title="Experience" aside={<Link className="text-link" to="/lead">How I lead</Link>}>
         <Timeline />
+        <Wordmarks />
       </BigSection>
 
       <BigSection id="said" title="What people say">

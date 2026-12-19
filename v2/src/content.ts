@@ -88,12 +88,12 @@ export const cases: Case[] = [
 
 export type Role = { years: string; company: string; role: string; summary: string; to?: string }
 export const experience: Role[] = [
-  { years: '2024 – now', company: 'Sprinto', role: 'Principal Product Designer · 8 designers', summary: 'AI-first compliance. Three streams: new products and AI, core product, and simplification. NeoGrid, Ask AI and SprintoX.', to: '/work/three-streams-and-a-stack' },
-  { years: '2023 – 24', company: 'Sprouts.ai', role: 'Head of Design, Product & Marketing', summary: 'First design system and brand from zero. Revamp 3.0, diagnostic to shipped in three months.', to: '/work/earlier#sprouts' },
-  { years: '2022 – 23', company: 'Birdeye', role: 'Principal Product Designer', summary: 'Sole designer on Appointments, 0 to 1. Design tokens halved the handoff rate.', to: '/work/earlier#birdeye' },
-  { years: '2020 – 21', company: 'Yubi (CredAvenue)', role: 'VP Design', summary: 'Built the design function from zero. Five app experiences into one component library.', to: '/work/earlier#yubi' },
-  { years: '2015 – 20', company: 'Chargebee', role: 'Lead UI Designer', summary: 'Employee #43. Leap UI scaled design from 1 to 30+. Implementation from 6+ months to 8 weeks.', to: '/work/earlier#chargebee' },
-  { years: '2014 – 15', company: 'Ellucian', role: 'Senior UX Designer', summary: 'One style guide across enterprise finance, and the first mobile experience.', to: '/work/earlier#ellucian' },
+  { years: '2024 – now', company: 'Sprinto', role: 'Principal Product Designer · 8 designers', summary: 'AI-first compliance. Three streams: new products and AI, core product, and simplification. NeoGrid, Ask AI and SprintoX.', to: '/work/sprinto' },
+  { years: '2023 – 24', company: 'Sprouts.ai', role: 'Head of Design, Product & Marketing', summary: 'First design system and brand from zero. Revamp 3.0, diagnostic to shipped in three months.', to: '/work/sprouts' },
+  { years: '2022 – 23', company: 'Birdeye', role: 'Principal Product Designer', summary: 'Sole designer on Appointments, 0 to 1. Design tokens halved the handoff rate.', to: '/work/birdeye' },
+  { years: '2020 – 21', company: 'Yubi (CredAvenue)', role: 'VP Design', summary: 'Built the design function from zero. Five app experiences into one component library.', to: '/work/yubi' },
+  { years: '2015 – 20', company: 'Chargebee', role: 'Lead UI Designer', summary: 'Employee #43. Leap UI scaled design from 1 to 30+. Implementation from 6+ months to 8 weeks.', to: '/work/chargebee' },
+  { years: '2014 – 15', company: 'Ellucian', role: 'Senior UX Designer', summary: 'One style guide across enterprise finance, and the first mobile experience.', to: '/work/early-career' },
   { years: '2003 – 14', company: 'Ad agencies, then the web', role: 'Graphic designer → interface designer', summary: 'BFA and MFA in visual communication. Ad agencies in Chennai, then Bridge Technologies and Imaginea.', to: '/path' },
 ]
 
@@ -114,6 +114,22 @@ export const expertise = [
   { title: 'AI UX', text: 'Agentic actions people can trust: provenance, confidence and an escape path as required fields. Ask AI across 15+ pages.' },
   { title: 'Design orgs', text: 'Streams with different mandates, an ownership ladder, and rituals that tie design to business metrics.' },
   { title: 'Complex B2B', text: 'Compliance, billing, lending and payments: products where the software is hard and the trust matters.' },
+]
+
+// Sprinto at a glance: every number copied from its case study, with the same label.
+export const sprintoMetrics: Stat[] = [
+  { num: '5–6 hrs → 40 min', what: 'Setup time per customer with SprintoX', label: 'shipped' },
+  { num: '42.3%', what: 'Visitor → signup after SprintoX launched', label: 'measured' },
+  { num: '37.8%', what: 'Signup → activation after SprintoX launched', label: 'measured' },
+  { num: '15+', what: 'Product pages running Ask AI', label: 'shipped' },
+  { num: '12+', what: 'AI UX patterns in the design system, with guardrails', label: 'shipped' },
+  { num: '92%', what: 'Design-system coverage against a 90% target', label: 'shipped' },
+  { num: '25%', what: 'Faster implementation with NeoGrid', label: 'measured' },
+  { num: '−20%', what: 'Engineering tickets for UI inconsistencies', label: 'measured' },
+  { num: '500+', what: 'Design-system support threads resolved in a quarter', label: 'measured' },
+  { num: '83%', what: 'Everyday stories owned independently by designers', label: 'measured' },
+  { num: '7 → 3', what: 'Tabs in the People area after the rebuild', label: 'shipped' },
+  { num: '3–4 → 1', what: 'Steps to create an audit', label: 'shipped' },
 ]
 
 // Home "How I design systems and AI" (2026-12 refresh). Each under 40 words.

@@ -5,6 +5,9 @@ import { useRailSpy } from './components/useRailSpy'
 import Home from './pages/Home'
 import Work from './pages/Work'
 import Earlier from './pages/Earlier'
+import Sprinto from './pages/Sprinto'
+import Company from './pages/Company'
+import { companies } from './companies'
 import Lead from './pages/Lead'
 import Workbench from './pages/Workbench'
 import Notes from './pages/Notes'
@@ -49,6 +52,10 @@ export default function App() {
           <Route path="/work/design-system" element={<CaseStudy key="design-system" s={designSystemStudy} prev={['Conversation as the control plane', '/work/ask-ai']} next={['Designing a design org that works without me in the room', '/work/design-org']} />} />
           <Route path="/work/design-org" element={<CaseStudy key="design-org" s={designOrgStudy} prev={['A design system is an organizational decision system', '/work/design-system']} next={['Earlier work', '/work/earlier']} />} />
           <Route path="/work/earlier" element={<Earlier />} />
+          <Route path="/work/sprinto" element={<Sprinto />} />
+          {companies.map((c) => (
+            <Route key={c.slug} path={`/work/${c.slug}`} element={<Company key={c.slug} c={c} />} />
+          ))}
           <Route path="/lead" element={<Lead />} />
           <Route path="/workbench" element={<Workbench />} />
           <Route path="/notes" element={<Notes />} />
