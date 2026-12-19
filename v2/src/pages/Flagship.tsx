@@ -30,7 +30,7 @@ export default function Flagship() {
       </section>
       <Doc
         meta={[
-          ['Role', 'Head of Product Design. Designed and ran the operating model; set the direction and governance of the stack'],
+          ['Role', 'Principal Product Designer. Designed and ran the operating model; set the direction and governance of the stack'],
           ['Team', '8 designers, three streams'],
           ['When', '2024–26'],
           ['Partners', 'Head of Product, engineering managers, CX'],

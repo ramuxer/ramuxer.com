@@ -88,7 +88,7 @@ export const cases: Case[] = [
 
 export type Role = { years: string; company: string; role: string; summary: string; to?: string }
 export const experience: Role[] = [
-  { years: '2024 – now', company: 'Sprinto', role: 'Leads product design · 8 designers', summary: 'AI-first compliance. Three streams: new products and AI, core product, and simplification. NeoGrid, Ask AI and SprintoX.', to: '/work/three-streams-and-a-stack' },
+  { years: '2024 – now', company: 'Sprinto', role: 'Principal Product Designer · 8 designers', summary: 'AI-first compliance. Three streams: new products and AI, core product, and simplification. NeoGrid, Ask AI and SprintoX.', to: '/work/three-streams-and-a-stack' },
   { years: '2023 – 24', company: 'Sprouts.ai', role: 'Head of Design, Product & Marketing', summary: 'First design system and brand from zero. Revamp 3.0, diagnostic to shipped in three months.', to: '/work/earlier#sprouts' },
   { years: '2022 – 23', company: 'Birdeye', role: 'Principal Product Designer', summary: 'Sole designer on Appointments, 0 to 1. Design tokens halved the handoff rate.', to: '/work/earlier#birdeye' },
   { years: '2020 – 21', company: 'Yubi (CredAvenue)', role: 'VP Design', summary: 'Built the design function from zero. Five app experiences into one component library.', to: '/work/earlier#yubi' },
